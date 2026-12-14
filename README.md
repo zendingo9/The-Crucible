@@ -1,5 +1,7 @@
 # Psycast Studio - The Crucible
 
+[Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3856320412)
+
 An independent thermal path for Vanilla Psycasts Expanded. A single caster can put out a fire, keep a storeroom cool and hold a doorway with a guardian made of volcanic glass. The same path can turn a courtyard into an active vent.
 
 **Building your first psycast?** [Follow Cinderbrand from a click to a hit](Docs/First-psycast.md). It is the smallest working example here. The useful boundary is the moment a cast becomes irreversible. Everything before that moment can be cancelled.
