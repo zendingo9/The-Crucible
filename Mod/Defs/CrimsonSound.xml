@@ -1,0 +1,67 @@
+<Defs>
+  <SoundDef>
+    <defName>PSII_Lance_Intake</defName>
+    <context>MapOnly</context>
+    <maxSimultaneous>6</maxSimultaneous>
+    <subSounds>
+      <li>
+        <grains>
+          <li Class="AudioGrain_Clip"><clipPath>Crimson/Intake</clipPath></li>
+          <li Class="AudioGrain_Clip"><clipPath>Crimson/IntakeB</clipPath></li>
+        </grains>
+        <volumeRange>42</volumeRange>
+        <distRange>18~48</distRange>
+      </li>
+    </subSounds>
+  </SoundDef>
+  <SoundDef>
+    <defName>PSII_Lance_GoldTone</defName>
+    <context>MapOnly</context>
+    <maxSimultaneous>6</maxSimultaneous>
+    <sustain>true</sustain>
+    <subSounds>
+      <li>
+        <grains>
+          <li Class="AudioGrain_Clip">
+            <clipPath>Crimson/GoldTone</clipPath>
+          </li>
+        </grains>
+        <volumeRange>34</volumeRange>
+        <distRange>18~48</distRange>
+        <sustainLoop>true</sustainLoop>
+        <paramMappings>
+          <li>
+            <inParam Class="SoundParamSource_External">
+              <inParamName>LanceIntensity</inParamName>
+            </inParam>
+            <outParam Class="SoundParamTarget_Pitch" />
+            <paramUpdateMode>Constant</paramUpdateMode>
+            <curve>
+              <points>
+                <li>(0,0.9)</li>
+                <li>(1,1.27)</li>
+              </points>
+            </curve>
+          </li>
+        </paramMappings>
+      </li>
+    </subSounds>
+    <priorityMode>PrioritizeNearest</priorityMode>
+  </SoundDef>
+  <SoundDef>
+    <defName>PSII_Lance_GoldHit</defName>
+    <context>MapOnly</context>
+    <maxSimultaneous>6</maxSimultaneous>
+    <subSounds>
+      <li>
+        <grains>
+          <li Class="AudioGrain_Clip"><clipPath>Crimson/GoldHit</clipPath></li>
+          <li Class="AudioGrain_Clip"><clipPath>Crimson/GoldHitB</clipPath></li>
+          <li Class="AudioGrain_Clip"><clipPath>Crimson/GoldHitC</clipPath></li>
+        </grains>
+        <volumeRange>38</volumeRange>
+        <distRange>18~48</distRange>
+      </li>
+    </subSounds>
+  </SoundDef>
+</Defs>

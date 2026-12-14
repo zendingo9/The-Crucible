@@ -1,0 +1,126 @@
+<Defs>
+  <VEF.Abilities.AbilityDef>
+    <!-- The ring and intake supply the cue. Keep the hand clear of the default cast bubble. -->
+    <gizmoClass>VanillaPsycastsExpanded.Command_Ability_Psycast</gizmoClass>
+    <rangeRingColor>(1, 0.72, 0.68, 1)</rangeRingColor>
+    <defName>PSII_Quench</defName>
+    <label>quench</label>
+    <description>Choose an open cell, even if no fires are present. A cast always costs focus and heat. Quenched campfires, torches and braziers keep their fuel. Select one and order it relit. Extinguishes burning pawns immediately and pulls in surrounding flames. Walls block the draw. The radius is 6 cells at normal sensitivity. Greater sensitivity expands the area.</description>
+    <iconPath>Crucible/Quench</iconPath>
+    <abilityClass>Crucible.Quench</abilityClass>
+    <castTime>14</castTime>
+    <range>20</range>
+    <cooldownTime>180</cooldownTime>
+    <targetMode>Location</targetMode>
+    <requireLineOfSight>true</requireLineOfSight>
+    <modExtensions>
+      <li Class="VanillaPsycastsExpanded.AbilityExtension_Psycast">
+        <showCastBubble>false</showCastBubble>
+        <path>PSII_Crucible</path>
+        <level>2</level>
+        <order>0</order>
+        <psyfocusCost>0.04</psyfocusCost>
+        <entropyGain>4</entropyGain>
+        <prerequisites>
+          <li>PSII_Cinderbrand</li>
+        </prerequisites>
+      </li>
+    </modExtensions>
+  </VEF.Abilities.AbilityDef>
+  <ThingDef ParentName="EtherealThingBase">
+    <defName>PSII_HeatSink</defName>
+    <label>quench</label>
+    <thingClass>Crucible.HeatSink</thingClass>
+    <tickerType>Normal</tickerType>
+    <drawerType>RealtimeOnly</drawerType>
+    <drawOffscreen>true</drawOffscreen>
+    <graphicData>
+      <graphicClass>Graphic_Single</graphicClass>
+      <texPath>Quench/Command</texPath>
+    </graphicData>
+  </ThingDef>
+  <ShaderDef>
+    <defName>PSII_Inflow</defName>
+    <shaderProgram>
+      <vertexShaderFileName>Quench.vert.glsl</vertexShaderFileName>
+      <fragmentShaderFileName>Quench.frag.glsl</fragmentShaderFileName>
+      <useTexture>false</useTexture>
+      <flipTextureST>false</flipTextureST>
+      <transparent>true</transparent>
+      <depthTest>true</depthTest>
+      <depthWrite>false</depthWrite>
+      <cullMode>None</cullMode>
+      <blendMode>Alpha</blendMode>
+      <renderQueue>3101</renderQueue>
+    </shaderProgram>
+  </ShaderDef>
+  <SoundDef>
+    <defName>PSII_QIntake</defName>
+    <context>MapOnly</context>
+    <maxSimultaneous>3</maxSimultaneous>
+    <subSounds>
+      <li>
+        <grains>
+          <li Class="AudioGrain_Clip">
+            <clipPath>Quench/Intake</clipPath>
+          </li>
+        </grains>
+        <volumeRange>46</volumeRange>
+        <pitchRange>1</pitchRange>
+        <distRange>21~60</distRange>
+      </li>
+    </subSounds>
+  </SoundDef>
+  <SoundDef>
+    <defName>PSII_QPull</defName>
+    <context>MapOnly</context>
+    <maxSimultaneous>3</maxSimultaneous>
+    <subSounds>
+      <li>
+        <grains>
+          <li Class="AudioGrain_Clip">
+            <clipPath>Quench/Pull</clipPath>
+          </li>
+        </grains>
+        <volumeRange>54</volumeRange>
+        <pitchRange>1</pitchRange>
+        <distRange>21~60</distRange>
+      </li>
+    </subSounds>
+  </SoundDef>
+  <SoundDef>
+    <defName>PSII_QSeal</defName>
+    <context>MapOnly</context>
+    <maxSimultaneous>3</maxSimultaneous>
+    <subSounds>
+      <li>
+        <grains>
+          <li Class="AudioGrain_Clip">
+            <clipPath>Quench/Seal</clipPath>
+          </li>
+        </grains>
+        <volumeRange>57</volumeRange>
+        <pitchRange>1</pitchRange>
+        <distRange>21~60</distRange>
+      </li>
+    </subSounds>
+  </SoundDef>
+  <SoundDef>
+    <defName>PSII_QCinder</defName>
+    <context>MapOnly</context>
+    <maxSimultaneous>3</maxSimultaneous>
+    <subSounds>
+      <li>
+        <grains>
+          <li Class="AudioGrain_Clip">
+            <clipPath>Quench/Cinder</clipPath>
+          </li>
+        </grains>
+        <volumeRange>36</volumeRange>
+        <pitchRange>1</pitchRange>
+        <distRange>21~60</distRange>
+      </li>
+    </subSounds>
+  </SoundDef>
+</Defs>
+

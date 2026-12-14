@@ -1,0 +1,88 @@
+<Defs>
+  <SoundDef>
+    <defName>PSII_Column</defName>
+    <context>MapOnly</context>
+    <maxSimultaneous>2</maxSimultaneous>
+    <sustain>true</sustain><priorityMode>PrioritizeNearest</priorityMode><sustainFadeoutTime>0.16</sustainFadeoutTime>
+    <subSounds>
+      <li>
+        <grains><li Class="AudioGrain_Clip"><clipPath>Caldera/Column</clipPath></li></grains>
+        <volumeRange>42</volumeRange>
+        <pitchRange>1</pitchRange><distRange>23~65</distRange>
+        <sustainLoop>true</sustainLoop><sustainAttack>0.15</sustainAttack>
+        <paramMappings>
+          <li>
+            <inParam Class="SoundParamSource_External"><inParamName>CruciblePressure</inParamName></inParam>
+            <outParam Class="SoundParamTarget_Volume"/>
+            <paramUpdateMode>Constant</paramUpdateMode>
+            <curve><points><li>(0,0.57)</li><li>(1,1)</li></points></curve>
+          </li>
+        </paramMappings>
+      </li>
+    </subSounds>
+  </SoundDef>
+  <SoundDef>
+    <defName>PSII_Inlay</defName>
+    <context>MapOnly</context>
+    <maxSimultaneous>3</maxSimultaneous>
+    <sustain>true</sustain><priorityMode>PrioritizeNearest</priorityMode><sustainFadeoutTime>0.16</sustainFadeoutTime>
+    <subSounds>
+      <li>
+        <grains><li Class="AudioGrain_Clip"><clipPath>OC/Inlay</clipPath></li></grains>
+        <volumeRange>25</volumeRange>
+        <pitchRange>1</pitchRange><distRange>14~40</distRange>
+        <sustainLoop>true</sustainLoop><sustainAttack>0.15</sustainAttack>
+        <paramMappings>
+          <li>
+            <inParam Class="SoundParamSource_External"><inParamName>CruciblePressure</inParamName></inParam>
+            <outParam Class="SoundParamTarget_Volume"/>
+            <paramUpdateMode>Constant</paramUpdateMode>
+            <curve><points><li>(0,0.64)</li><li>(1,1)</li></points></curve>
+          </li>
+        </paramMappings>
+      </li>
+    </subSounds>
+  </SoundDef>
+  <SoundDef>
+    <defName>PSII_Bellows</defName>
+    <context>MapOnly</context>
+    <maxSimultaneous>3</maxSimultaneous>
+    <sustain>true</sustain><priorityMode>PrioritizeNearest</priorityMode><sustainFadeoutTime>0.16</sustainFadeoutTime>
+    <subSounds>
+      <li>
+        <grains><li Class="AudioGrain_Clip"><clipPath>OC/Bellows</clipPath></li></grains>
+        <volumeRange>24</volumeRange>
+        <pitchRange>1</pitchRange><distRange>14~40</distRange>
+        <sustainLoop>true</sustainLoop><sustainAttack>0.15</sustainAttack>
+      </li>
+    </subSounds>
+  </SoundDef>
+  <SoundDef>
+    <defName>PSII_Unlink</defName>
+    <context>MapOnly</context>
+    <maxSimultaneous>3</maxSimultaneous>
+    
+    <subSounds>
+      <li>
+        <grains><li Class="AudioGrain_Clip"><clipPath>OC/Unlink</clipPath></li></grains>
+        <volumeRange>33</volumeRange>
+        <pitchRange>1</pitchRange><distRange>14~40</distRange>
+        
+      </li>
+    </subSounds>
+  </SoundDef>
+  <SoundDef>
+    <defName>PSII_Close</defName>
+    <context>MapOnly</context>
+    <maxSimultaneous>4</maxSimultaneous>
+    
+    <subSounds>
+      <li>
+        <grains><li Class="AudioGrain_Clip"><clipPath>Crimson/Close</clipPath></li></grains>
+        <volumeRange>37</volumeRange>
+        <pitchRange>1</pitchRange><distRange>18~48</distRange>
+        
+      </li>
+    </subSounds>
+  </SoundDef>
+</Defs>

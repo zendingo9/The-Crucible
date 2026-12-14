@@ -1,0 +1,135 @@
+<Defs>
+  <DrawStyleDef>
+    <defName>PSII_GlassStroke</defName>
+    <label>freehand</label>
+    <uiIconPath>Blackglass/Stroke</uiIconPath>
+    <drawStyleType>Crucible.Blackglass.FreeStroke</drawStyleType>
+    <drawArea>false</drawArea>
+    <drawShortSideMeasurement>false</drawShortSideMeasurement>
+    <canSnap>false</canSnap>
+  </DrawStyleDef>
+  <DrawStyleCategoryDef>
+    <defName>PSII_GlassShapes</defName>
+    <styles>
+      <li>PSII_GlassStroke</li>
+      <li>FilledRectangle</li>
+      <li>FilledOval</li>
+      <li>AngledLine</li>
+    </styles>
+  </DrawStyleCategoryDef>
+  <DrawStyleCategoryDef>
+    <defName>PSII_GlassQuick</defName>
+    <styles>
+      <li>FilledRectangle</li>
+    </styles>
+  </DrawStyleCategoryDef>
+  <VEF.Abilities.AbilityDef>
+    <defName>PSII_Blackglass</defName>
+    <label>blackglass</label>
+    <description>Click to cast a disk or drag a rectangle. Edit shape lets you combine strokes, lines and patches or leave gaps. Right-click the map to cancel.\n\nThe glass slows everyone for 25 seconds. At 100% sensitivity you can shape 100 cells or click for a radius-five disk. At 200% a click covers radius eight.\n\nRequires Anneal or Crimson Lance.</description>
+    <iconPath>Crucible/Blackglass</iconPath>
+    <abilityClass>Crucible.Blackglass.GlassCast</abilityClass>
+    <gizmoClass>VanillaPsycastsExpanded.Command_Ability_Psycast</gizmoClass>
+    <rangeRingColor>(0.88,0.71,1)</rangeRingColor>
+    <castTime>36</castTime>
+    <range>24</range>
+    <cooldownTime>1800</cooldownTime>
+    <targetMode>Location</targetMode>
+    <requireLineOfSight>true</requireLineOfSight>
+    <chance>0</chance>
+    <modExtensions>
+      <li Class="VanillaPsycastsExpanded.AbilityExtension_Psycast">
+        <showCastBubble>false</showCastBubble>
+        <path>PSII_Crucible</path>
+        <level>6</level>
+        <order>0</order>
+        <psyfocusCost>0.12</psyfocusCost>
+        <entropyGain>20</entropyGain>
+        <prerequisites>
+          <li>PSII_Anneal</li>
+          <li>PSII_CrimsonLance</li>
+        </prerequisites>
+      </li>
+    </modExtensions>
+  </VEF.Abilities.AbilityDef>
+  <ThingDef Name="PSII_GlassBase" ParentName="EtherealThingBase" Abstract="True">
+    <tickerType>Normal</tickerType>
+    <drawerType>RealtimeOnly</drawerType>
+    <drawOffscreen>true</drawOffscreen>
+    <selectable>false</selectable>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <passability>Standable</passability>
+    <graphicData>
+      <graphicClass>Graphic_Single</graphicClass>
+      <texPath>Blackglass/Command</texPath>
+    </graphicData>
+  </ThingDef>
+  <ThingDef ParentName="PSII_GlassBase">
+    <defName>PSII_BlackglassPlate</defName>
+    <label>blackglass</label>
+    <thingClass>Crucible.Blackglass.Plate</thingClass>
+    <pathCost>34</pathCost>
+    <pathCostIgnoreRepeat>false</pathCostIgnoreRepeat>
+  </ThingDef>
+  <ThingDef ParentName="PSII_GlassBase">
+    <defName>PSII_BlackglassTrace</defName>
+    <label>receding blackglass</label>
+    <thingClass>Crucible.Blackglass.Trace</thingClass>
+  </ThingDef>
+  <ShaderDef>
+    <defName>PSII_Obsidian</defName>
+    <shaderProgram>
+      <vertexShaderFileName>Glass.vert.glsl</vertexShaderFileName>
+      <fragmentShaderFileName>Glass.frag.glsl</fragmentShaderFileName>
+      <useTexture>false</useTexture>
+      <flipTextureST>false</flipTextureST>
+      <transparent>true</transparent>
+      <depthTest>true</depthTest>
+      <depthWrite>false</depthWrite>
+      <cullMode>None</cullMode>
+      <blendMode>Alpha</blendMode>
+      <renderQueue>3101</renderQueue>
+    </shaderProgram>
+  </ShaderDef>
+  <SoundDef>
+    <defName>PSII_GlassSet</defName>
+    <context>MapOnly</context>
+    <maxSimultaneous>3</maxSimultaneous>
+    <subSounds>
+      <li>
+        <grains>
+          <li Class="AudioGrain_Clip">
+            <clipPath>Blackglass/Set</clipPath>
+          </li>
+          <li Class="AudioGrain_Clip">
+            <clipPath>Blackglass/SetB</clipPath>
+          </li>
+        </grains>
+        <volumeRange>65</volumeRange>
+        <pitchRange>0.98~1.02</pitchRange>
+        <distRange>22~60</distRange>
+      </li>
+    </subSounds>
+  </SoundDef>
+  <SoundDef>
+    <defName>PSII_GlassThaw</defName>
+    <context>MapOnly</context>
+    <maxSimultaneous>3</maxSimultaneous>
+    <subSounds>
+      <li>
+        <grains>
+          <li Class="AudioGrain_Clip">
+            <clipPath>Blackglass/Thaw</clipPath>
+          </li>
+          <li Class="AudioGrain_Clip">
+            <clipPath>Blackglass/ThawB</clipPath>
+          </li>
+        </grains>
+        <volumeRange>42</volumeRange>
+        <pitchRange>0.98~1.02</pitchRange>
+        <distRange>22~60</distRange>
+      </li>
+    </subSounds>
+  </SoundDef>
+</Defs>
+

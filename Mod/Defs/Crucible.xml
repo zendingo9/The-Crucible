@@ -1,0 +1,11 @@
+<Defs>
+  <VanillaPsycastsExpanded.PsycasterPathDef>
+    <defName>PSII_Crucible</defName>
+    <label>crucible</label>
+    <description>Draw in heat and give it form, from a single brand to a volcanic eruption.</description>
+    <background>Crucible/Path</background>
+    <altBackground>Crucible/Path</altBackground>
+    <tab>Psycast Studio</tab>
+    <tooltip>Master the shaping of obsidian and the release of heat. Learn either Anneal or Crimson Lance to unlock Blackglass.</tooltip>
+  </VanillaPsycastsExpanded.PsycasterPathDef>
+</Defs>

@@ -1,0 +1,115 @@
+<Defs>
+  <VEF.Abilities.AbilityDef>
+    <defName>PSII_Hearth</defName>
+    <label>hearth</label>
+    <description>Manifest a persistent thermal anchor with the output of a heater or cooler. Select it to adjust its thermostat or dismiss it. Each Hearth reserves 6 neural heat. It needs no power, fuel or exhaust space. Its output is independent of psychic sensitivity. Large or poorly insulated rooms may need several Hearths.</description>
+    <iconPath>Crucible/Hearth</iconPath>
+    <abilityClass>Crucible.HearthCast</abilityClass>
+    <gizmoClass>VanillaPsycastsExpanded.Command_Ability_Psycast</gizmoClass>
+    <rangeRingColor>(1, 0.65, 0.49, 1)</rangeRingColor>
+    <castTime>45</castTime>
+    <range>14</range>
+    <cooldownTime>120</cooldownTime>
+    <targetMode>Location</targetMode>
+    <showUndrafted>true</showUndrafted>
+    <requireLineOfSight>true</requireLineOfSight>
+    <chance>0</chance>
+    <modExtensions>
+      <li Class="VanillaPsycastsExpanded.AbilityExtension_Psycast">
+        <path>PSII_Crucible</path>
+        <level>3</level>
+        <order>0</order>
+        <showCastBubble>false</showCastBubble>
+        <!-- The spawned anchor owns the VPE reservation. No second heat bill. -->
+        <psyfocusCost>0.1</psyfocusCost>
+        <entropyGain>0</entropyGain>
+        <spaceAfter>true</spaceAfter>
+        <prerequisites>
+          <li>PSII_Quench</li>
+        </prerequisites>
+      </li>
+    </modExtensions>
+  </VEF.Abilities.AbilityDef>
+  <ThingDef ParentName="EtherealThingBase">
+    <defName>PSII_HearthAnchor</defName>
+    <label>hearth</label>
+    <description>A sliver of the Crucible held in suspension. Its warm gold ribbons carry heat out. Violet strands draw heat in. Select a temperature or dismiss it to release the caster's reserved neural heat.</description>
+    <thingClass>Crucible.Hearth</thingClass>
+    <tickerType>Normal</tickerType>
+    <drawerType>RealtimeOnly</drawerType>
+    <selectable>true</selectable>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>Standable</passability>
+    <uiIconPath>Hearth/Command</uiIconPath>
+    <graphicData>
+      <graphicClass>Graphic_Single</graphicClass>
+      <texPath>Hearth/Command</texPath>
+    </graphicData>
+    <comps>
+      <li Class="CompProperties_TempControl">
+        <compClass>Crucible.HearthThermostat</compClass>
+      </li>
+    </comps>
+  </ThingDef>
+  <ThingDef ParentName="EtherealThingBase">
+    <defName>PSII_HearthAsh</defName>
+    <label>fading hearth</label>
+    <thingClass>Crucible.CoolingTrace</thingClass>
+    <tickerType>Normal</tickerType>
+    <drawerType>RealtimeOnly</drawerType>
+    <graphicData>
+      <graphicClass>Graphic_Single</graphicClass>
+      <texPath>Hearth/Command</texPath>
+    </graphicData>
+  </ThingDef>
+  <ShaderDef>
+    <defName>PSII_HearthLight</defName>
+    <shaderProgram>
+      <vertexShaderFileName>Hearth.vert.glsl</vertexShaderFileName>
+      <fragmentShaderFileName>Hearth.frag.glsl</fragmentShaderFileName>
+      <useTexture>false</useTexture>
+      <flipTextureST>false</flipTextureST>
+      <transparent>true</transparent>
+      <depthTest>true</depthTest>
+      <depthWrite>false</depthWrite>
+      <cullMode>None</cullMode>
+      <blendMode>Alpha</blendMode>
+      <renderQueue>3101</renderQueue>
+    </shaderProgram>
+  </ShaderDef>
+  <SoundDef>
+    <defName>PSII_HSettle</defName>
+    <context>MapOnly</context>
+    <maxSimultaneous>2</maxSimultaneous>
+    <subSounds>
+      <li>
+        <grains>
+          <li Class="AudioGrain_Clip">
+            <clipPath>Hearth/Settle</clipPath>
+          </li>
+        </grains>
+        <volumeRange>35</volumeRange>
+        <pitchRange>1</pitchRange>
+        <distRange>12~32</distRange>
+      </li>
+    </subSounds>
+  </SoundDef>
+  <SoundDef>
+    <defName>PSII_HLift</defName>
+    <context>MapOnly</context>
+    <maxSimultaneous>2</maxSimultaneous>
+    <subSounds>
+      <li>
+        <grains>
+          <li Class="AudioGrain_Clip">
+            <clipPath>Hearth/Lift</clipPath>
+          </li>
+        </grains>
+        <volumeRange>26</volumeRange>
+        <pitchRange>1</pitchRange>
+        <distRange>12~32</distRange>
+      </li>
+    </subSounds>
+  </SoundDef>
+</Defs>
+

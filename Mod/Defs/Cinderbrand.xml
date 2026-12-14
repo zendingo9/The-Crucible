@@ -1,0 +1,100 @@
+<Defs>
+  <VEF.Abilities.AbilityDef>
+    <defName>PSII_Cinderbrand</defName>
+    <label>cinderbrand</label>
+    <description>Brand another pawn with 8 burn damage at normal sensitivity. A penetrating hit adds up to 35 percentage points of pain for 4 seconds. Repeated hits refresh this pain. The brand can kill and never starts fires.</description>
+    <iconPath>Crucible/Cinderbrand</iconPath>
+    <abilityClass>Crucible.Cinderbrand.Cinderbrand</abilityClass>
+    <gizmoClass>VanillaPsycastsExpanded.Command_Ability_Psycast</gizmoClass>
+    <rangeRingColor>(1, 0.34, 0.48, 1)</rangeRingColor>
+    <castTime>27</castTime>
+    <range>22</range>
+    <cooldownTime>150</cooldownTime>
+    <power>8</power>
+    <drawAimPie>false</drawAimPie>
+    <targetMode>Pawn</targetMode>
+    <requireLineOfSight>true</requireLineOfSight>
+    <isPositive>false</isPositive>
+    <chance>0</chance>
+    <targetingParameters>
+      <canTargetSelf>false</canTargetSelf>
+      <canTargetPawns>true</canTargetPawns>
+      <canTargetHumans>true</canTargetHumans>
+      <canTargetAnimals>true</canTargetAnimals>
+      <canTargetMechs>true</canTargetMechs>
+      <canTargetBuildings>false</canTargetBuildings>
+      <canTargetLocations>false</canTargetLocations>
+      <canTargetItems>false</canTargetItems>
+    </targetingParameters>
+    <modExtensions>
+      <li Class="VanillaPsycastsExpanded.AbilityExtension_Psycast">
+        <path>PSII_Crucible</path>
+        <level>1</level>
+        <order>0</order>
+        <showCastBubble>false</showCastBubble>
+        <psychic>false</psychic>
+        <psyfocusCost>0.02</psyfocusCost>
+        <entropyGain>8</entropyGain>
+      </li>
+    </modExtensions>
+  </VEF.Abilities.AbilityDef>
+  <ShaderDef>
+    <defName>PSII_BrandLight</defName>
+    <shaderProgram>
+      <vertexShaderFileName>Brand.vert.glsl</vertexShaderFileName>
+      <fragmentShaderFileName>Brand.frag.glsl</fragmentShaderFileName>
+      <useTexture>false</useTexture>
+      <flipTextureST>false</flipTextureST>
+      <transparent>true</transparent>
+      <depthTest>true</depthTest>
+      <depthWrite>false</depthWrite>
+      <cullMode>None</cullMode>
+      <blendMode>Alpha</blendMode>
+      <renderQueue>3101</renderQueue>
+    </shaderProgram>
+  </ShaderDef>
+  <SoundDef>
+    <defName>PSII_CinderDraw</defName>
+    <context>MapOnly</context>
+    <maxSimultaneous>3</maxSimultaneous>
+    <subSounds>
+      <li>
+        <grains>
+          <li Class="AudioGrain_Clip"><clipPath>Cinderbrand/Draw</clipPath></li>
+          <li Class="AudioGrain_Clip"><clipPath>Cinderbrand/DrawB</clipPath></li>
+          <li Class="AudioGrain_Clip"><clipPath>Cinderbrand/DrawC</clipPath></li>
+        </grains>
+        <volumeRange>42</volumeRange>
+        <pitchRange>0.98~1.02</pitchRange>
+        <distRange>20~52</distRange>
+      </li>
+    </subSounds>
+  </SoundDef>
+  <SoundDef>
+    <defName>PSII_CinderStrike</defName>
+    <context>MapOnly</context>
+    <maxSimultaneous>4</maxSimultaneous>
+    <subSounds>
+      <li>
+        <grains>
+          <li Class="AudioGrain_Clip"><clipPath>Cinderbrand/Strike</clipPath></li>
+          <li Class="AudioGrain_Clip"><clipPath>Cinderbrand/StrikeB</clipPath></li>
+          <li Class="AudioGrain_Clip"><clipPath>Cinderbrand/StrikeC</clipPath></li>
+        </grains>
+        <volumeRange>43</volumeRange>
+        <pitchRange>0.97~1.03</pitchRange>
+        <distRange>20~55</distRange>
+      </li>
+    </subSounds>
+  </SoundDef>
+  <HediffDef>
+    <defName>PSII_BrandPain</defName>
+    <hediffClass>Crucible.Cinderbrand.BrandPain</hediffClass>
+    <label>searing pain</label>
+    <description>The aftershock of a cinderbrand. This pain fades after four seconds.</description>
+    <initialSeverity>1</initialSeverity>
+    <maxSeverity>1</maxSeverity>
+    <isBad>true</isBad>
+  </HediffDef>
+</Defs>
+

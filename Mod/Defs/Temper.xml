@@ -1,0 +1,144 @@
+<Defs>
+  <VEF.Abilities.AbilityDef>
+    <defName>PSII_Temper</defName>
+    <label>temper</label>
+    <description>Protect yourself or a friendly humanlike pawn for 45 seconds at normal sensitivity. Reduces burn and flame damage by 85%, lowers flammability to 40%, prevents direct ignition by Crucible attacks and raises heat tolerance by [PSII_HeatTolerance]. Use Quench for existing fires. Duration scales with sensitivity.</description>
+    <iconPath>Crucible/Temper</iconPath>
+    <abilityClass>Crucible.Temper</abilityClass>
+    <gizmoClass>VanillaPsycastsExpanded.Command_Ability_Psycast</gizmoClass>
+    <rangeRingColor>(1, 0.48, 0.55, 1)</rangeRingColor>
+    <castTime>24</castTime>
+    <range>16</range>
+    <cooldownTime>360</cooldownTime>
+    <targetMode>Humanlike</targetMode>
+    <showUndrafted>true</showUndrafted>
+    <requireLineOfSight>true</requireLineOfSight>
+    <chance>0</chance>
+    <targetingParameters>
+      <canTargetHumans>true</canTargetHumans>
+      <canTargetSelf>true</canTargetSelf>
+      <canTargetAnimals>false</canTargetAnimals>
+      <canTargetMechs>false</canTargetMechs>
+    </targetingParameters>
+    <modExtensions>
+      <li Class="VanillaPsycastsExpanded.AbilityExtension_Psycast">
+        <path>PSII_Crucible</path>
+        <level>3</level>
+        <order>1</order>
+        <showCastBubble>false</showCastBubble>
+        <psyfocusCost>0.05</psyfocusCost>
+        <entropyGain>10</entropyGain>
+        <prerequisites>
+          <li>PSII_Quench</li>
+        </prerequisites>
+      </li>
+    </modExtensions>
+  </VEF.Abilities.AbilityDef>
+  <HediffDef>
+    <defName>PSII_Tempered</defName>
+    <label>tempered</label>
+    <description>A close mantle of circulating heat carries the worst of a burn away from the skin. Its crimson seams brighten as the wearer approaches a fire.</description>
+    <hediffClass>Crucible.Tempered</hediffClass>
+    <isBad>false</isBad>
+    <initialSeverity>1</initialSeverity>
+    <maxSeverity>1</maxSeverity>
+    <stages>
+      <li>
+        <damageFactors>
+          <Burn>0.15</Burn>
+          <Flame>0.15</Flame>
+        </damageFactors>
+        <statOffsets>
+          <ComfyTemperatureMax>60</ComfyTemperatureMax>
+        </statOffsets>
+        <statFactors>
+          <Flammability>0.40</Flammability>
+        </statFactors>
+      </li>
+    </stages>
+  </HediffDef>
+  <ShaderDef>
+    <defName>PSII_Mantle</defName>
+    <shaderProgram>
+      <vertexShaderFileName>Temper.vert.glsl</vertexShaderFileName>
+      <fragmentShaderFileName>Temper.frag.glsl</fragmentShaderFileName>
+      <useTexture>true</useTexture>
+      <flipTextureST>false</flipTextureST>
+      <transparent>true</transparent>
+      <depthTest>true</depthTest>
+      <depthWrite>false</depthWrite>
+      <cullMode>None</cullMode>
+      <blendMode>Alpha</blendMode>
+      <renderQueue>3101</renderQueue>
+    </shaderProgram>
+  </ShaderDef>
+  <SoundDef>
+    <defName>PSII_TKindle</defName>
+    <context>MapOnly</context>
+    <maxSimultaneous>3</maxSimultaneous>
+    <subSounds>
+      <li>
+        <grains>
+          <li Class="AudioGrain_Clip">
+            <clipPath>Temper/Kindle</clipPath>
+          </li>
+        </grains>
+        <volumeRange>51</volumeRange>
+        <pitchRange>1</pitchRange>
+        <distRange>21~60</distRange>
+      </li>
+    </subSounds>
+  </SoundDef>
+  <SoundDef>
+    <defName>PSII_TBind</defName>
+    <context>MapOnly</context>
+    <maxSimultaneous>3</maxSimultaneous>
+    <subSounds>
+      <li>
+        <grains>
+          <li Class="AudioGrain_Clip">
+            <clipPath>Temper/Bind</clipPath>
+          </li>
+        </grains>
+        <volumeRange>53</volumeRange>
+        <pitchRange>1</pitchRange>
+        <distRange>21~60</distRange>
+      </li>
+    </subSounds>
+  </SoundDef>
+  <SoundDef>
+    <defName>PSII_TStress</defName>
+    <context>MapOnly</context>
+    <maxSimultaneous>3</maxSimultaneous>
+    <subSounds>
+      <li>
+        <grains>
+          <li Class="AudioGrain_Clip"><clipPath>Temper/Stress</clipPath></li>
+          <li Class="AudioGrain_Clip"><clipPath>Temper/StressB</clipPath></li>
+          <li Class="AudioGrain_Clip"><clipPath>Temper/StressC</clipPath></li>
+        </grains>
+        <volumeRange>33</volumeRange>
+        <pitchRange>.96~1.04</pitchRange>
+        <distRange>21~60</distRange>
+      </li>
+    </subSounds>
+  </SoundDef>
+  <SoundDef>
+    <defName>PSII_TRelease</defName>
+    <context>MapOnly</context>
+    <maxSimultaneous>3</maxSimultaneous>
+    <subSounds>
+      <li>
+        <grains>
+          <li Class="AudioGrain_Clip">
+            <clipPath>Temper/Release</clipPath>
+          </li>
+        </grains>
+        <volumeRange>39</volumeRange>
+        <pitchRange>1</pitchRange>
+        <distRange>21~60</distRange>
+      </li>
+    </subSounds>
+  </SoundDef>
+</Defs>
+

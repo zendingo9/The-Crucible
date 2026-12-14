@@ -1,0 +1,340 @@
+<Defs>
+  <!-- VPE's metal construct flesh is organic for vanilla animal controls.
+       This shell must never be a livestock or slaughter target. -->
+  <FleshTypeDef>
+    <defName>PSII_Vitreous</defName>
+    <label>obsidian</label>
+    <isOrganic>false</isOrganic>
+    <corpseCategory>CorpsesMechanoid</corpseCategory>
+    <damageEffecter>Damage_HitMechanoid</damageEffecter>
+  </FleshTypeDef>
+  <!-- VPE's metal head combines sight and consciousness. A native soil
+       attack applies DirtInEyes to every SightSource. On that head it can
+       down and dissolve an intact guardian. Keep sight penalties local to
+       the lens, leaving the shell's single integrity model untouched.
+       Torso, sensor and motor retain the original body indices 0,1,2. -->
+  <BodyDef>
+    <defName>PSII_CoreShell</defName>
+    <label>obsidian guardian</label>
+    <corePart>
+      <def>Torso</def><height>Middle</height><depth>Outside</depth>
+      <groups><li>Torso</li></groups>
+      <parts>
+        <li><def>SightSensor</def><customLabel>obsidian lens</customLabel><coverage>0.1</coverage><height>Top</height></li>
+        <li><def>VPE_MetalBody</def><customLabel>articulated plates</customLabel><coverage>0.8</coverage></li>
+        <li><def>ArtificialBrain</def><customLabel>furnace heart</customLabel><coverage>0.05</coverage><depth>Inside</depth></li>
+      </parts>
+    </corePart>
+  </BodyDef>
+  <ThinkTreeDef>
+    <defName>PSII_Sentry</defName>
+    <thinkRoot Class="ThinkNode_Priority">
+      <subNodes>
+        <li Class="Crucible.Obsidian.DutyGiver" />
+      </subNodes>
+    </thinkRoot>
+  </ThinkTreeDef>
+  <ThinkTreeDef>
+    <defName>PSII_Quiet</defName>
+    <thinkRoot Class="ThinkNode_Priority" />
+  </ThinkTreeDef>
+  <JobDef>
+    <defName>PSII_GuardianDuty</defName>
+    <driverClass>Crucible.Obsidian.DutyDriver</driverClass>
+    <reportString>guarding.</reportString>
+    <playerInterruptible>false</playerInterruptible>
+    <casualInterruptible>false</casualInterruptible>
+    <suspendable>false</suspendable>
+  </JobDef>
+  <JobDef>
+    <defName>PSII_Annealing</defName>
+    <driverClass>Crucible.Obsidian.Sustain</driverClass>
+    <reportString>channeling Anneal.</reportString>
+    <casualInterruptible>false</casualInterruptible>
+    <suspendable>false</suspendable>
+  </JobDef>
+  <ThingDef ParentName="VPE_ConstructBase">
+    <defName>PSII_Obsidian</defName>
+    <label>obsidian core</label>
+    <thingClass>Crucible.Obsidian.Core</thingClass>
+    <description>Articulated volcanic glass around a hovering furnace. Braces against hostile movement. Its shell can only be repaired by channeling Anneal.</description>
+    <statBases>
+      <ComfyTemperatureMin>-250</ComfyTemperatureMin>
+      <ComfyTemperatureMax>500</ComfyTemperatureMax>
+      <MarketValue>0</MarketValue>
+      <MoveSpeed>5.5</MoveSpeed>
+      <Mass>85</Mass>
+    </statBases>
+    <!-- CurrentEffectiveVerb must resolve even while the guardian is unlinked.
+         Guard and Hold actually use this native tool. Stoke has its own strike. -->
+    <tools Inherit="False">
+      <li>
+        <label>obsidian plate</label>
+        <capacities><li>Blunt</li></capacities>
+        <power>4</power>
+        <cooldownTime>1.1</cooldownTime>
+      </li>
+    </tools>
+    <tradeability>None</tradeability>
+    <inspectorTabs Inherit="False">
+      <li>Crucible.Obsidian.ITab_CoreHealth</li>
+      <li>ITab_Pawn_Log</li>
+    </inspectorTabs>
+    <recipes Inherit="False" />
+    <race>
+      <thinkTreeMain>PSII_Sentry</thinkTreeMain>
+      <thinkTreeConstant>PSII_Quiet</thinkTreeConstant>
+      <body>PSII_CoreShell</body>
+      <fleshType>PSII_Vitreous</fleshType>
+      <disableAreaControl>true</disableAreaControl>
+      <foodType>None</foodType>
+      <baseBodySize>1.55</baseBodySize>
+      <baseHealthScale>2</baseHealthScale>
+      <giveNonToolUserBeatFireVerb>false</giveNonToolUserBeatFireVerb>
+      <bloodDef>VPE_Filth_Metal</bloodDef>
+      <lifeStageAges>
+        <li>
+          <def>AnimalAdult</def>
+          <minAge>0</minAge>
+        </li>
+      </lifeStageAges>
+    </race>
+  </ThingDef>
+  <PawnKindDef ParentName="AnimalKindBase">
+    <defName>PSII_Obsidian</defName>
+    <label>obsidian core</label>
+    <race>PSII_Obsidian</race>
+    <combatPower>90</combatPower>
+    <canArriveManhunter>false</canArriveManhunter>
+    <canOpenDoors>true</canOpenDoors>
+    <collidesWithPawns>true</collidesWithPawns>
+    <lifeStages>
+      <li>
+        <bodyGraphicData>
+          <texPath>OC/Core</texPath>
+          <graphicClass>Graphic_Single</graphicClass>
+          <drawSize>1.3</drawSize>
+        </bodyGraphicData>
+      </li>
+    </lifeStages>
+  </PawnKindDef>
+  <VEF.Abilities.AbilityDef>
+    <defName>PSII_ObsidianCore</defName>
+    <label>obsidian core</label>
+    <description>Manifest a hovering guardian for 90 seconds. Guard intercepts nearby threats and stays engaged while you retreat. Hold defends a chosen cell. Both use a weak blunt strike. Stoke with Anneal to pursue enemies and strike at full strength. Its integrity improves with your psychic sensitivity. One Core per summoner.</description>
+    <iconPath>Crucible/ObsidianCore</iconPath>
+    <abilityClass>Crucible.Obsidian.Summon</abilityClass>
+    <gizmoClass>VanillaPsycastsExpanded.Command_Ability_Psycast</gizmoClass>
+    <rangeRingColor>(1, 0.34, 0.48, 1)</rangeRingColor>
+    <castTime>32</castTime>
+    <range>10</range>
+    <cooldownTime>1800</cooldownTime>
+    <drawAimPie>false</drawAimPie>
+    <targetMode>Location</targetMode>
+    <showUndrafted>true</showUndrafted>
+    <requireLineOfSight>true</requireLineOfSight>
+    <isPositive>true</isPositive>
+    <targetingParameters>
+      <canTargetSelf>false</canTargetSelf>
+      <canTargetPawns>false</canTargetPawns>
+      <canTargetHumans>false</canTargetHumans>
+      <canTargetAnimals>false</canTargetAnimals>
+      <canTargetMechs>false</canTargetMechs>
+      <canTargetBuildings>false</canTargetBuildings>
+      <canTargetLocations>true</canTargetLocations>
+      <canTargetItems>false</canTargetItems>
+    </targetingParameters>
+    <modExtensions>
+      <li Class="VanillaPsycastsExpanded.AbilityExtension_Psycast">
+        <path>PSII_Crucible</path>
+        <level>4</level>
+        <order>0</order>
+        <showCastBubble>false</showCastBubble>
+        <psychic>false</psychic>
+        <psyfocusCost>0.1</psyfocusCost>
+        <entropyGain>12</entropyGain>
+        <spaceAfter>true</spaceAfter>
+        <prerequisites>
+          <li>PSII_Hearth</li>
+        </prerequisites>
+      </li>
+    </modExtensions>
+  </VEF.Abilities.AbilityDef>
+  <VEF.Abilities.AbilityDef>
+    <defName>PSII_Anneal</defName>
+    <label>anneal</label>
+    <description>Choose a mode, then target your Core within 18 cells. Reforge repairs 6 integrity per second and builds protection over 4 seconds for 3 heat per second. Stoke automatically pursues enemies and delivers powerful melee strikes for 3.6 heat per second. Ending Stoke restores Guard or Hold. Repair and strike strength scale with sensitivity. Select the Core to switch modes. Movement, broken sight or the neural heat limit break the link.</description>
+    <iconPath>Crucible/Anneal</iconPath>
+    <abilityClass>Crucible.Obsidian.Anneal</abilityClass>
+    <gizmoClass>VanillaPsycastsExpanded.Command_Ability_Psycast</gizmoClass>
+    <jobDef>PSII_Annealing</jobDef>
+    <rangeRingColor>(1, 0.34, 0.48, 1)</rangeRingColor>
+    <castTime>16</castTime>
+    <range>18</range>
+    <cooldownTime>45</cooldownTime>
+    <drawAimPie>false</drawAimPie>
+    <targetMode>Pawn</targetMode>
+    <showUndrafted>true</showUndrafted>
+    <requireLineOfSight>true</requireLineOfSight>
+    <isPositive>true</isPositive>
+    <targetingParameters>
+      <canTargetSelf>false</canTargetSelf>
+      <canTargetPawns>true</canTargetPawns>
+      <canTargetHumans>false</canTargetHumans>
+      <canTargetAnimals>true</canTargetAnimals>
+      <canTargetMechs>false</canTargetMechs>
+      <canTargetBuildings>false</canTargetBuildings>
+      <canTargetLocations>false</canTargetLocations>
+      <canTargetItems>false</canTargetItems>
+    </targetingParameters>
+    <modExtensions>
+      <li Class="VanillaPsycastsExpanded.AbilityExtension_Psycast">
+        <path>PSII_Crucible</path>
+        <level>5</level>
+        <order>0</order>
+        <showCastBubble>false</showCastBubble>
+        <psychic>false</psychic>
+        <psyfocusCost>0.02</psyfocusCost>
+        <entropyGain>2</entropyGain>
+        <spaceAfter>true</spaceAfter>
+        <prerequisites>
+          <li>PSII_ObsidianCore</li>
+        </prerequisites>
+      </li>
+    </modExtensions>
+  </VEF.Abilities.AbilityDef>
+  <ShaderDef>
+    <defName>PSII_ObsidianLight</defName>
+    <shaderProgram>
+      <vertexShaderFileName>OC.vert.glsl</vertexShaderFileName>
+      <fragmentShaderFileName>OC.frag.glsl</fragmentShaderFileName>
+      <useTexture>false</useTexture>
+      <flipTextureST>false</flipTextureST>
+      <transparent>true</transparent>
+      <depthTest>true</depthTest>
+      <depthWrite>false</depthWrite>
+      <cullMode>None</cullMode>
+      <blendMode>Alpha</blendMode>
+      <renderQueue>3098</renderQueue>
+    </shaderProgram>
+  </ShaderDef>
+  <SoundDef>
+    <defName>PSII_Form</defName>
+    <context>MapOnly</context>
+    <maxSimultaneous>3</maxSimultaneous>
+    <subSounds>
+      <li>
+        <grains>
+          <li Class="AudioGrain_Clip"><clipPath>OC/Form</clipPath></li>
+          <li Class="AudioGrain_Clip"><clipPath>OC/FormB</clipPath></li>
+        </grains>
+        <volumeRange>58</volumeRange>
+        <pitchRange>0.945~1.045</pitchRange>
+        <distRange>17~50</distRange>
+      </li>
+    </subSounds>
+  </SoundDef>
+  <SoundDef>
+    <defName>PSII_Fold</defName>
+    <context>MapOnly</context>
+    <maxSimultaneous>3</maxSimultaneous>
+    <subSounds>
+      <li>
+        <grains>
+          <li Class="AudioGrain_Clip">
+            <clipPath>OC/Fold</clipPath>
+          </li>
+        </grains>
+        <volumeRange>50</volumeRange>
+        <pitchRange>0.945~1.045</pitchRange>
+        <distRange>17~50</distRange>
+      </li>
+    </subSounds>
+  </SoundDef>
+  <SoundDef>
+    <defName>PSII_Vent</defName>
+    <context>MapOnly</context>
+    <maxSimultaneous>3</maxSimultaneous>
+    <subSounds>
+      <li>
+        <grains>
+          <li Class="AudioGrain_Clip">
+            <clipPath>OC/Vent</clipPath>
+          </li>
+        </grains>
+        <volumeRange>52</volumeRange>
+        <pitchRange>0.945~1.045</pitchRange>
+        <distRange>17~50</distRange>
+      </li>
+    </subSounds>
+  </SoundDef>
+  <SoundDef>
+    <defName>PSII_Ring</defName>
+    <context>MapOnly</context>
+    <maxSimultaneous>3</maxSimultaneous>
+    <subSounds>
+      <li>
+        <grains>
+          <li Class="AudioGrain_Clip"><clipPath>OC/Ring</clipPath></li>
+          <li Class="AudioGrain_Clip"><clipPath>OC/RingB</clipPath></li>
+          <li Class="AudioGrain_Clip"><clipPath>OC/RingC</clipPath></li>
+          <li Class="AudioGrain_Clip"><clipPath>OC/RingD</clipPath></li>
+        </grains>
+        <volumeRange>37</volumeRange>
+        <pitchRange>0.945~1.045</pitchRange>
+        <distRange>17~50</distRange>
+      </li>
+    </subSounds>
+  </SoundDef>
+  <SoundDef>
+    <defName>PSII_Surge</defName>
+    <context>MapOnly</context>
+    <maxSimultaneous>3</maxSimultaneous>
+    <subSounds>
+      <li>
+        <grains>
+          <li Class="AudioGrain_Clip"><clipPath>OC/Surge</clipPath></li>
+          <li Class="AudioGrain_Clip"><clipPath>OC/SurgeB</clipPath></li>
+          <li Class="AudioGrain_Clip"><clipPath>OC/SurgeC</clipPath></li>
+        </grains>
+        <volumeRange>53</volumeRange>
+        <pitchRange>0.945~1.045</pitchRange>
+        <distRange>17~50</distRange>
+      </li>
+    </subSounds>
+  </SoundDef>
+  <SoundDef>
+    <defName>PSII_Fracture</defName>
+    <context>MapOnly</context>
+    <maxSimultaneous>3</maxSimultaneous>
+    <subSounds>
+      <li>
+        <grains>
+          <li Class="AudioGrain_Clip">
+            <clipPath>OC/Fracture</clipPath>
+          </li>
+        </grains>
+        <volumeRange>62</volumeRange>
+        <pitchRange>0.945~1.045</pitchRange>
+        <distRange>17~50</distRange>
+      </li>
+    </subSounds>
+  </SoundDef>
+  <HediffDef>
+    <defName>PSII_Reforge</defName>
+    <label>reforge</label>
+    <description>Anneal is closing fractures and reinforcing the shell.</description>
+    <hediffClass>Crucible.Obsidian.AnnealState</hediffClass>
+    <isBad>false</isBad>
+    <scenarioCanAdd>false</scenarioCanAdd>
+  </HediffDef>
+  <HediffDef>
+    <defName>PSII_Stoke</defName>
+    <label>stoke</label>
+    <description>Anneal is powering pursuit and full-strength attacks. Reinforcement and repair are suspended.</description>
+    <hediffClass>Crucible.Obsidian.AnnealState</hediffClass>
+    <isBad>false</isBad>
+    <scenarioCanAdd>false</scenarioCanAdd>
+  </HediffDef>
+</Defs>
+

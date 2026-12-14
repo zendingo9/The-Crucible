@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <!-- Pass the two installation roots as MSBuild properties or environment variables. -->
+    <Deterministic>true</Deterministic>
+    <PathMap>$(MSBuildProjectDirectory)=/Crucible/Source</PathMap>
+    <RestoreConfigFile>$(MSBuildProjectDirectory)/NuGet.Config</RestoreConfigFile>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <OutputPath>../Mod/Assemblies/</OutputPath>
+    <DebugType>none</DebugType>
+    <GenerateDependencyFile>false</GenerateDependencyFile>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Assembly-CSharp;UnityStubs;Waylith;Waylith.UnityCompat">
+      <HintPath>$(GamePath)/%(Identity).dll</HintPath><Private>false</Private>
+    </Reference>
+    <Reference Include="VEF"><HintPath>$(WorkshopPath)/2023507013/1.7/Assemblies/VEF.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="VanillaPsycastsExpanded"><HintPath>$(WorkshopPath)/2842502659/1.7/Assemblies/VanillaPsycastsExpanded.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="0Harmony"><HintPath>$(WorkshopPath)/2009463077/1.7/Assemblies/0Harmony.dll</HintPath><Private>false</Private></Reference>
+  </ItemGroup>
+  <Target Name="CheckCrucibleReferences" BeforeTargets="ResolveAssemblyReferences">
+    <Error Condition="!Exists('$(GamePath)/Assembly-CSharp.dll')" Text="Set GamePath to the RimWorld 1.7 game root." />
+    <Error Condition="!Exists('$(WorkshopPath)/2842502659/1.7/Assemblies/VanillaPsycastsExpanded.dll')" Text="Set WorkshopPath to the directory containing the three numbered Workshop folders." />
+  </Target>
+</Project>

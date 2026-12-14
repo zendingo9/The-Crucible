@@ -1,0 +1,138 @@
+<Defs>
+  <VEF.Abilities.AbilityDef ParentName="VPE_PsycastBase">
+    <defName>PSII_Prominence</defName>
+    <label>prominence</label>
+    <description>Draw a black sun into your hand and let it unfurl toward the chosen cell. Its moving crest burns each pawn it catches once, including allies. The inner crest deals 12 burn damage. The amber tip in the last quarter of the fan deals 21 and staggers for one second. Tip hits can ignite pawns. The entire crest can start scattered fires on flammable ground and objects. Damage scales with psychic sensitivity. Walls block the hit. The glowing traces are harmless. Aim 6 to 22 cells away.</description>
+    <iconPath>Crucible/Prominence</iconPath>
+    <abilityClass>Crucible.Prominence</abilityClass>
+    <castTime>32</castTime>
+    <range>22</range>
+    <cooldownTime>720</cooldownTime>
+    <targetMode>Location</targetMode>
+    <requireLineOfSight>true</requireLineOfSight>
+    <modExtensions>
+      <li Class="VanillaPsycastsExpanded.AbilityExtension_Psycast">
+        <path>PSII_Crucible</path>
+        <level>4</level>
+        <order>1</order>
+        <psyfocusCost>0.1</psyfocusCost>
+        <entropyGain>26</entropyGain>
+        <prerequisites>
+          <li>PSII_Temper</li>
+        </prerequisites>
+      </li>
+    </modExtensions>
+  </VEF.Abilities.AbilityDef>
+  <ThingDef ParentName="EtherealThingBase">
+    <defName>PSII_Arc</defName>
+    <label>prominence</label>
+    <thingClass>Crucible.Wave</thingClass>
+    <tickerType>Normal</tickerType>
+    <drawerType>RealtimeOnly</drawerType>
+    <drawOffscreen>true</drawOffscreen>
+    <graphicData>
+      <graphicClass>Graphic_Single</graphicClass>
+      <texPath>Prominence/Command</texPath>
+    </graphicData>
+  </ThingDef>
+  <ShaderDef>
+    <defName>PSII_Crescent</defName>
+    <shaderProgram>
+      <vertexShaderFileName>Prominence.vert.glsl</vertexShaderFileName>
+      <fragmentShaderFileName>Prominence.frag.glsl</fragmentShaderFileName>
+      <useTexture>false</useTexture>
+      <flipTextureST>false</flipTextureST>
+      <transparent>true</transparent>
+      <depthTest>true</depthTest>
+      <depthWrite>false</depthWrite>
+      <cullMode>None</cullMode>
+      <blendMode>Alpha</blendMode>
+      <renderQueue>3101</renderQueue>
+    </shaderProgram>
+  </ShaderDef>
+  <SoundDef>
+    <defName>PSII_Draw</defName>
+    <context>MapOnly</context>
+    <maxSimultaneous>4</maxSimultaneous>
+    <subSounds>
+      <li>
+        <grains>
+          <li Class="AudioGrain_Clip">
+            <clipPath>Prominence/Draw</clipPath>
+          </li>
+        </grains>
+        <volumeRange>49</volumeRange>
+        <pitchRange>1</pitchRange>
+        <distRange>23~65</distRange>
+      </li>
+    </subSounds>
+  </SoundDef>
+  <SoundDef>
+    <defName>PSII_Uncoil</defName>
+    <context>MapOnly</context>
+    <maxSimultaneous>4</maxSimultaneous>
+    <subSounds>
+      <li>
+        <grains>
+          <li Class="AudioGrain_Clip"><clipPath>Prominence/Uncoil</clipPath></li>
+          <li Class="AudioGrain_Clip"><clipPath>Prominence/UncoilB</clipPath></li>
+        </grains>
+        <volumeRange>61</volumeRange>
+        <pitchRange>1</pitchRange>
+        <distRange>23~65</distRange>
+      </li>
+    </subSounds>
+  </SoundDef>
+  <SoundDef>
+    <defName>PSII_Impact</defName>
+    <context>MapOnly</context>
+    <maxSimultaneous>2</maxSimultaneous>
+    <subSounds>
+      <li>
+        <grains>
+          <li Class="AudioGrain_Clip"><clipPath>Prominence/Impact</clipPath></li>
+          <li Class="AudioGrain_Clip"><clipPath>Prominence/ImpactB</clipPath></li>
+          <li Class="AudioGrain_Clip"><clipPath>Prominence/ImpactC</clipPath></li>
+          <li Class="AudioGrain_Clip"><clipPath>Prominence/ImpactD</clipPath></li>
+        </grains>
+        <volumeRange>36</volumeRange>
+        <pitchRange>.93~1.09</pitchRange>
+        <distRange>23~65</distRange>
+      </li>
+    </subSounds>
+  </SoundDef>
+  <SoundDef>
+    <defName>PSII_Crown</defName>
+    <context>MapOnly</context>
+    <maxSimultaneous>4</maxSimultaneous>
+    <subSounds>
+      <li>
+        <grains>
+          <li Class="AudioGrain_Clip"><clipPath>Prominence/Crown</clipPath></li>
+          <li Class="AudioGrain_Clip"><clipPath>Prominence/CrownB</clipPath></li>
+        </grains>
+        <volumeRange>66</volumeRange>
+        <pitchRange>1</pitchRange>
+        <distRange>23~65</distRange>
+      </li>
+    </subSounds>
+  </SoundDef>
+  <SoundDef>
+    <defName>PSII_Ash</defName>
+    <context>MapOnly</context>
+    <maxSimultaneous>4</maxSimultaneous>
+    <subSounds>
+      <li>
+        <grains>
+          <li Class="AudioGrain_Clip">
+            <clipPath>Prominence/Ash</clipPath>
+          </li>
+        </grains>
+        <volumeRange>37</volumeRange>
+        <pitchRange>1</pitchRange>
+        <distRange>23~65</distRange>
+      </li>
+    </subSounds>
+  </SoundDef>
+</Defs>
+

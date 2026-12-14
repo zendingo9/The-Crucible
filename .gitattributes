@@ -1,0 +1,5 @@
+* -text
+*.png binary
+*.wav binary
+*.cs diff=csharp
+*.py diff=python

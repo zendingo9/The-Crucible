@@ -1,0 +1,66 @@
+<Defs>
+  <VEF.Abilities.AbilityDef ParentName="VPE_PsycastBase">
+    <defName>PSII_CrimsonLance</defName>
+    <label>crimson lance</label>
+    <description>Hold a stream of incandescent heat on a standing pawn. Four contacts over five seconds deal 6, 8, 10 and 12 burn damage at normal sensitivity. Anyone and anything caught in between risks up to 18 burn damage over the full exposure, including allies. The last can ignite the target. Keep a clear line throughout.</description>
+    <iconPath>Crucible/CrimsonLance</iconPath>
+    <castTime>24</castTime>
+    <range>24</range>
+    <cooldownTime>480</cooldownTime>
+    <abilityClass>Crucible.Crimson.CastBeam</abilityClass>
+    <targetMode>Pawn</targetMode>
+    <requireLineOfSight>true</requireLineOfSight>
+    <targetingParameters>
+      <canTargetPawns>true</canTargetPawns>
+      <canTargetSelf>false</canTargetSelf>
+      <canTargetAnimals>true</canTargetAnimals>
+      <canTargetMechs>true</canTargetMechs>
+    </targetingParameters>
+    <modExtensions>
+      <li Class="VanillaPsycastsExpanded.AbilityExtension_Psycast">
+        <path>PSII_Crucible</path>
+        <level>5</level>
+        <order>1</order>
+        <psyfocusCost>0.08</psyfocusCost>
+        <entropyGain>22</entropyGain>
+        <prerequisites>
+          <li>PSII_Prominence</li>
+        </prerequisites>
+      </li>
+    </modExtensions>
+  </VEF.Abilities.AbilityDef>
+  <ThingDef ParentName="EtherealThingBase">
+    <defName>PSII_Lance_ChannelSite</defName>
+    <label>psychic current</label>
+    <thingClass>Crucible.Crimson.Beam</thingClass>
+    <tickerType>Normal</tickerType>
+    <drawerType>RealtimeOnly</drawerType>
+    <drawOffscreen>true</drawOffscreen>
+    <graphicData>
+      <graphicClass>Graphic_Single</graphicClass>
+      <texPath>Crucible/CrimsonLance</texPath>
+    </graphicData>
+  </ThingDef>
+  <JobDef>
+    <defName>PSII_Lance_Channel</defName>
+    <driverClass>Crucible.Crimson.Channel</driverClass>
+    <reportString>holding the current against TargetB.</reportString>
+    <casualInterruptible>false</casualInterruptible>
+  </JobDef>
+  <ShaderDef>
+    <defName>PSII_Lance_CurrentFilm</defName>
+    <shaderProgram>
+      <vertexShaderFileName>CrimsonFlow.vert.glsl</vertexShaderFileName>
+      <fragmentShaderFileName>CrimsonFlow.frag.glsl</fragmentShaderFileName>
+      <useTexture>false</useTexture>
+      <flipTextureST>false</flipTextureST>
+      <transparent>true</transparent>
+      <depthTest>true</depthTest>
+      <depthWrite>false</depthWrite>
+      <cullMode>None</cullMode>
+      <blendMode>Alpha</blendMode>
+      <renderQueue>3151</renderQueue>
+    </shaderProgram>
+  </ShaderDef>
+</Defs>
+

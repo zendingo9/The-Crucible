@@ -1,0 +1,11 @@
+run,build,trial,afterGC_MiB,shutdown_persistent_warnings,blocks250k,exceptions,errors,observer_errors
+off1,off,control,160=649.436,524,42,0,0,0
+ctrl1,base,control,160=651.051,524,42,0,0,0
+ctrl2,base,control,160=650.99,524,42,0,0,0
+off2,off,control,160=649.493,524,42,0,0,0
+d2,base,detail,160=651.911 4900=459.866,537,43,0,0,0
+d3,new,detail,160=651.92 4900=460.258,536,43,0,0,0
+a1,base,all,160=650.959 4900=459.215,549,43,0,0,0
+b1,new,all,160=650.976 4900=460.329,544,43,0,0,0
+mesh1,new,verify,160=651.785,523,42,0,0,0
+soak2,new,soak,160=651.194 3010=653.15 6240=588.327 9800=462.927,103,0,0,0,0

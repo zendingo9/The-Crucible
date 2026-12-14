@@ -1,0 +1,25 @@
+Psycast Studio - The Crucible
+Reuse and third-party notices
+
+The following grants apply to the extent Psycast Studio holds the rights.
+
+Original code, compiled implementation, definitions and original shader
+contributions are available under MIT. See MIT.txt. The shader interface
+includes work from More Shader Visuals, copyright 2026 afbqwer, under its
+own MIT notice. Keep ShaderNotice.txt with copies of the relevant code.
+
+Original artwork, including the ChatGPT concept artwork and icon crops,
+sound design and documentation are available under Creative Commons
+Attribution 4.0 International. See CC-BY-4.0.txt and
+https://creativecommons.org/licenses/by/4.0/
+
+Credit Psycast Studio and The Crucible, retain applicable notices, give
+the source and licence links where practicable, and identify changes.
+This grant does not cover third-party material, game imagery in the
+preview, trademarks or content supplied by other mods. No exclusive
+rights are asserted over machine-generated material.
+
+RimWorld mods must be free. This licence cannot authorise commercial
+exploitation of a RimWorld mod. See https://rimworldgame.com/eula/
+
+Portions of the materials used to create this content / mod are trademarks and / or copyrighted works of Ludeon Studios Inc. All rights reserved by Ludeon. This content / mod is not official and is not endorsed by Ludeon.

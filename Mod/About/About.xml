@@ -1,0 +1,47 @@
+<ModMetaData>
+  <name>The Crucible</name>
+  <author>Psycast Studio</author>
+  <packageId>PsycastStudioII.Crucible</packageId>
+  <supportedVersions>
+    <li>1.7</li>
+  </supportedVersions>
+  <description>A path for Vanilla Psycasts Expanded. Ten psycasts across seven tiers. Load only one version of The Crucible. Draw heat out of a fire, shape obsidian into a guardian and turn a spark into an eruption. Requires Royalty, Harmony, Vanilla Expanded Framework and Vanilla Psycasts Expanded.</description>
+  <modDependencies>
+    <li>
+      <packageId>brrainz.harmony</packageId>
+      <displayName>Harmony</displayName>
+      <steamWorkshopUrl>https://steamcommunity.com/sharedfiles/filedetails/?id=2009463077</steamWorkshopUrl>
+    </li>
+    <li>
+      <packageId>Ludeon.RimWorld.Royalty</packageId>
+      <displayName>Royalty</displayName>
+    </li>
+    <li>
+      <packageId>OskarPotocki.VanillaFactionsExpanded.Core</packageId>
+      <displayName>Vanilla Expanded Framework</displayName>
+      <steamWorkshopUrl>https://steamcommunity.com/sharedfiles/filedetails/?id=2023507013</steamWorkshopUrl>
+    </li>
+    <li>
+      <packageId>VanillaExpanded.VPsycastsE</packageId>
+      <displayName>Vanilla Psycasts Expanded</displayName>
+      <steamWorkshopUrl>https://steamcommunity.com/sharedfiles/filedetails/?id=2842502659</steamWorkshopUrl>
+    </li>
+  </modDependencies>
+  <loadAfter>
+    <li>brrainz.harmony</li>
+    <li>Ludeon.RimWorld.Royalty</li>
+    <li>OskarPotocki.VanillaFactionsExpanded.Core</li>
+    <li>VanillaExpanded.VPsycastsE</li>
+  </loadAfter>
+  <incompatibleWith>
+    <li>PsycastStudioII.Cinderbrand</li>
+    <li>PsycastStudioII.Quench</li>
+    <li>PsycastStudioII.Hearth</li>
+    <li>PsycastStudioII.Temper</li>
+    <li>PsycastStudioII.Obsidian</li>
+    <li>PsycastStudioII.Prominence</li>
+    <li>PsycastStudioII.Blackglass</li>
+    <li>PsycastStudioII.Caldera</li>
+  </incompatibleWith>
+</ModMetaData>
+
