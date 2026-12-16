@@ -6,7 +6,7 @@ An independent thermal path for Vanilla Psycasts Expanded. A single caster can p
 
 ## Open Methods
 
-**[Open Methods by task](Docs/Open-methods.md)** · [First psycast](Docs/First-psycast.md) · [Isolated startup and Shunter’s influence](Docs/Native-trials.md#startup-research)
+**[Start an independent project](Docs/Open-methods.md)** · [By task](Docs/Open-methods.md#by-task) · [First psycast](Docs/First-psycast.md) · [Isolated startup and Shunter’s influence](Docs/Native-trials.md#startup-research)
 
 Use the [offline DLL inspector](Docs/First-psycast.md#offline-inspection), [log comparison](Docs/Native-trials.md#compare-two-loads) and [production recipes](Docs/Production.md) independently. `check.py` validates this path only.
 
