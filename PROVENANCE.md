@@ -25,6 +25,8 @@ The [task index](Docs/Open-methods.md) links to method-level readings. These pin
 
 ## Tools and use
 
+The studio’s [metadata inspector](Tools/Inspect/), [frame diagnostic](Tools/frames.py), [trial checks](trial.py) and [tests](Tests/) are original tools under the [MIT notice](Mod/About/MIT.txt). They read local inputs. No extracted IL or private observer is included.
+
 Production used .NET 10, Python, NumPy, Pillow and SciPy. Local FFmpeg was used for promotional exports. None of these tools is redistributed. See [the build](README.md) and [asset recipes](Docs/Production.md). All marks remain with their respective owners. The [RimWorld EULA](https://rimworldgame.com/eula/) applies to the game and mods.
 
 The [licence map](LICENSE.md) covers original code and tools under MIT and original documentation and audiovisual work under CC BY 4.0, including the ChatGPT concept artwork and crops, to the extent Psycast Studio has applicable rights. The third-party shader notice remains in force.

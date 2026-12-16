@@ -31,7 +31,7 @@ Windows 1.7.5028 rev893, earlier staged builds. These comparisons explain retain
 
 **Fixtures and fire.** Vanilla flame overlays can read `HasFuel` despite a switch. [BankedWick](../Source/Quench/BankedFire.cs) clones instance fuel properties to gate the threshold and rain consumption. Keep the shared Def untouched. Add a switch only to eligible fixtures lacking one. Recheck private `wantSwitchOn` and `MemberwiseClone`. In an earlier Caldera field only 2 of 117 preselected placements succeeded and neither fire survived. Check surviving fuel after damage. Separate direct radius-eight contacts from later native fire outside the rim.
 
-**Thermostat.** A 0.00056 °C cooler discrepancy came from a stale exhaust-cell temperature. Hearth uses live outdoors as its virtual hot side. Match both inputs before comparing one 250-tick step via `ControlTemperatureTempChange`. With matching inputs all twelve heater/cooler comparisons agreed at reported precision. Heating 0 → 21 °C gave +3.500000 in 25 cells and +0.723140 in 121. Use live appliance Def rates. Hysteresis affects ribbons only.
+**Thermostat.** A 0.00056 °C cooler discrepancy came from a stale exhaust-cell temperature. Hearth uses live outdoors as its virtual hot side. Match the exhaust cell to outside for the comparison, then restore it. From the same initial room temperature power the appliance only during its 250-tick comparison step. Compare `ControlTemperatureTempChange` with live Def rates (+21/−21 energy per second here). With matching inputs all twelve heater/cooler comparisons agreed at reported precision. Heating 0 → 21 °C gave +3.500000 in 25 cells and +0.723140 in 121. Near the target 21.05 → 21 °C gave −0.049999 in both. Hysteresis affects ribbons only.
 
 ## Route planning
 

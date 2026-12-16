@@ -24,6 +24,10 @@
 
 ## Recording without misleading the viewer
 
+[frames.py](../Tools/frames.py) needs Pillow. `python -B Tools/frames.py Take` reads zero-padded PNGs in lexical order. `python -B Tools/frames.py take.gif --loop` includes the seam. Rows identify zero-based third frames of triples, with loop frames 0 and 1 last. Reproduced the counts, seam and peak deltas and flags of six historical loops (one flag across 714 frames).
+
+The studio’s 112 × 63 luma probe flags A–B–A returns when both adjacent changes exceed 1.8 times the two-frame change (floor 0.02) and the current step exceeds 2.5 on a 0–255 scale. Inspect flagged triples and nearby static terrain in the originals. Flashes and cuts can trigger it. A smooth camera drift can pass.
+
 - Four consecutive frames at 25 fps alternated wide/close in the original PNGs. A tick script requested camera size 7.16 against a minimum of 11. The driver’s 40% correction produced 8.696. Set one legal size (11.2–12.6 worked), stop writing, settle, check tick/camera/GUI separately. For stationary takes control screen shake in the disposable profile. Check roof corners in consecutive decoded frames and both sides of a loop seam.
-- At 48 kHz and 25 fps use 1,920 samples/frame and one integer tie rule. Floating-point ties alternated repeated and skipped exposures. Keep original frames, timing, warmups, audio and edit points. Cut between stable compositions.
+- At 48 kHz and 25 fps convert observed timestamps to nearest integer sample indices. For frame n choose the closest to `first + n × 1920`, breaking ties towards the earlier frame. Floating-point ties alternated repeated and skipped exposures. Keep original frames, timing, warmups, audio and edit points. Cut between stable compositions.
 - Earlier voice capture summed stereo `AudioSource.GetOutputData` taps before listener and device processing. Twelve channel samples exceeded unity in an unbounded overlap sum. This cannot establish speaker clipping. An active-name set also collapses simultaneous copies. Check decoded output separately. Keep game imagery and harness private.
