@@ -111,7 +111,9 @@ def main():
     logs = sub.add_parser("logs", help="check two closed single-map Waylith logs")
     logs.add_argument("control", type=Path)
     logs.add_argument("candidate", type=Path)
-    logs.add_argument("--added", metavar="PACKAGE", help="one expected additional package")
+    logs.add_argument("--added", metavar="PACKAGE",
+                      help="Require only PACKAGE to be added and existing packages to stay in order. "
+                           "Any insertion position passes. Check candidate.packages separately.")
     pairs = sub.add_parser("mesh", help="verify Caldera's paired construction table")
     pairs.add_argument("csv", nargs="?", type=Path,
                        default=Path(__file__).parent / "Docs/Data/Paired-mesh.csv")

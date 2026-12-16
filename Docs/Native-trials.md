@@ -13,7 +13,11 @@
 python trial.py logs control.log candidate.log --added PsycastStudioII.Crucible
 ```
 
-[trial.py](../trial.py) is read-only, standard library, Python 3.11+. [Synthetic cases](../Tests/test_trial.py) cover rejected inputs. Supply two fresh, closed Waylith logs, one colony start or load per process. The menu alone lacks the map’s active list. Omit `--added` for the same package order. Exit 2 rejects unusable evidence or unexpected list/build changes. Exit 1 reports error lines in either session. Exit 0 still requires checking warning groups, expected DLC, stage identity, log completeness and actual behaviour. Two equally wrong profiles can match. Keep local diagnostics private.
+[trial.py](../trial.py) is read-only, standard library, Python 3.11+. [Synthetic cases](../Tests/test_trial.py) cover package ordering and rejected inputs. Supply two fresh, closed Waylith logs, one colony start or load per process. The menu alone lacks the map’s active list.
+
+Without `--added`, both package lists must match in order. `--added PACKAGE` requires exactly one new package with that ID and preserves the relative order of all existing packages. **Any insertion position passes.** Check `candidate.packages` separately against the required load order. For The Crucible, verify it follows VPE.
+
+Exit 2 rejects unusable evidence or unexpected list/build changes. Exit 1 reports error lines in either session. Exit 0 still requires checking warning groups, expected DLC, stage identity, log completeness and actual behaviour. Two equally wrong profiles can match. Keep local diagnostics private.
 
 ## Startup research
 

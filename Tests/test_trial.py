@@ -59,8 +59,20 @@ class TrialTests(unittest.TestCase):
         self.assertEqual(pair["control"]["warnings"]["Vulkan"], {"first": 7, "count": 1})
         self.assertEqual(pair["candidate"]["error_lines"], [8])
 
+    def test_added_package_can_appear_anywhere(self):
+        lines = AFTER.splitlines()
+        lines.remove("  - Example.Mod")
+        first = lines.index("  - Ludeon.RimWorld")
+        for position in range(3):
+            with self.subTest(position=position):
+                candidate = lines.copy()
+                candidate.insert(first + position, "  - Example.Mod")
+                pair = trial.compare(self.before, self.write("b", "\n".join(candidate)), "example.mod")
+                self.assertEqual(pair["candidate"]["packages"].index("example.mod"), position)
+
     def test_unusable_pairs(self):
         for candidate in [BEFORE, AFTER.replace("11:", "10:"), AFTER.replace(".893", ".894"),
+                          AFTER.replace("  - Example.Mod\n", ""),
                           AFTER.replace("INFO Log closed.", ""), AFTER + AFTER,
                           AFTER.replace("example", "Reached max messages limit"),
                           AFTER.replace("  - Ludeon.RimWorld\n  - Ludeon.RimWorld.Royalty",
