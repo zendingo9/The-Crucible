@@ -8,6 +8,14 @@ An independent thermal path for Vanilla Psycasts Expanded. A single caster can p
 
 ## Open Methods
 
+**Setting up your own project with an AI agent?** Start with [Open Methods](Docs/Open-methods.md). Shunter’s published workflows helped us establish this project. Learn how to set up a clean test game, trace a cast through the frameworks and check what a new effect costs before you build your own tools.
+
+Copy this prompt into your project’s chat.
+
+```text
+Read https://github.com/zendingo9/The-Crucible and follow the Open Methods setup guide for my project. Before proposing a workflow, inspect Shunter’s repository guidance and startup test, then follow the sources relevant to my first feature. Tell me what you’ll adopt, what needs adapting and what you couldn’t verify. Give me a project-specific build and test plan and the smallest playable experiment. Keep my normal game profile untouched.
+```
+
 Use the [source and production tools](LICENSE.md) under MIT and the original documentation and audiovisual assets under CC BY 4.0. The [concept sheet](Art/Sheet.png) and [crop recipe](Art/import_sheet.py) are included. See the [licence map](LICENSE.md) for attribution, third-party terms and exclusions.
 
 ## Build a local mod

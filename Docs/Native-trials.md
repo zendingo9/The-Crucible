@@ -4,6 +4,8 @@ Target a specific installed build. The observations below are from the Windows W
 
 ## Before launching
 
+Start with [Shunter’s startup test and our isolation checks](Open-methods.md#isolate-the-first-launch) before automating a launch.
+
 Use a licensed test installation in a disposable OS account or isolated virtual machine with its own profile. Keep the ordinary profile inaccessible for writes. Copy required dependencies into the test library. Never stage by changing the live mod list. Reject links or junctions back into the ordinary installation. Use a fresh seed, no cloud synchronisation and no Workshop publishing credentials.
 
 Check the location of **early boot logs** as well as the save and config folders. In this version a save-data argument alone could leave logs under the normal profile. ResolvePersistentDataRoot, ResolveEarlyLogRoot and ResolveLogDataRoot are separate places to check. Verify a disposable start and exit before building a test suite. Compare a before/after inventory of protected directories, including logs and caches. Stop on unexpected writes.

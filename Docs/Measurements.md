@@ -26,6 +26,8 @@ for key in ("old_B", "new_B", "old_ms", "new_ms"):
 
 ## Repeating a useful comparison
 
+See [Open Methods on choosing a control](Open-methods.md#measure-one-change) before deciding which work to time.
+
 1. Follow [isolation and setup](Native-trials.md). Freeze the map, cast schedule, zoom and starting weather. Confirm the actual mod list and binary hash per process. Start controls with no active Crucible objects. Record the same settlement without the path, with it twice, then without again. Profile the renderer as well as the simulation. A headless tick test misses the draw overhead.
 2. Organise the workload by tick. Here idle covered 250–890, the no-cast raid 1200–1649 with 63 advancing pawns. In the active trials, three Hearths and a Core occupied 1210–1680, then Anneal and Temper 1745–1820. Overlap and repeat covered 1900–2070 and 2690–2870. Advancing through glass with a Lance covered 3170–3480 and the eruption window 3550–4080. Resource top-ups for the repeated casts occurred outside those windows. These are comparisons of workloads. Combat outcomes vary.
 3. Use a temporary observer outside the mod. Store Stopwatch timestamps and current-thread allocation counters in preallocated records before and after the same method. Write after the measured window. Use whole runs without detailed probes (a1 before, b1 after) to detect observer distortion. Then instrument selected methods (d2, d3). Nested work counts towards inclusive costs. In the allocation table the median uses bytes per call in each nonempty tick bucket.

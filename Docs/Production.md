@@ -12,6 +12,8 @@ For [Caldera](../Source/Caldera/Caldera.cs), put four ticks on a timeline relati
 
 ## Materials at play scale
 
+Follow [afbqwer’s shield renderer into Cinderbrand](Open-methods.md#draw-in-world-space) for the world-space convention, draw call and licence notice.
+
 - [HearthLight](../Source/Hearth/HearthLight.cs) and [Hearth.frag](../Mod/Shaders/Hearth.frag.glsl) separate the hovering focus from its surroundings. An earlier attempt to redirect wide skirts around furniture made the free side busier. Test each neighbour in turn, then furnish all four. Keep the motion close to the anchor. Check a minute of ordinary use with the sound up.
 - [Blackglass](../Source/Blackglass/Sheet.cs) is one fracture pattern seen through a footprint. Inspect the same part of [the material](../Mod/Shaders/Glass.frag.glsl) across a cell boundary and along a one-cell strip. Raised crystals and a thick rim made a passable floor read as a barricade. Test tiny shapes as well as a broad disk.
 - [The Core](../Source/Obsidian/Furnace.cs) needs to communicate an order change even when its name is hidden. Compare [the plate shapes](../Mod/Shaders/OC.frag.glsl) with and without Reforge and Stoke. A pretty glow that flattens the gap between plates loses that information.

@@ -15,6 +15,8 @@ Psycast Studio is an independent production. OpenAI Codex developed the runtime,
 
 ## References that informed the design
 
+See [Open Methods](Docs/Open-methods.md) for the decisions these sources informed, further reading and checks to repeat in your own project.
+
 - Thanks to the Vanilla Expanded team for [VEF and VPE](README.md) and to Andreas Pardeike for [Harmony](https://github.com/pardeike/Harmony). Skipdoor helped establish the minimum-heat contract. Existing channelled abilities informed the decision to make the live job own channel costs. The path uses the standard VPE tab and extension fields.
 - [Shunter](https://github.com/sam-hunt) made project workflows inspectable. His [repository guidance](https://github.com/sam-hunt/rimworld-l10n/blob/82ac4893f02ba4fd62ae9ad107fa28cf1c712f38/CLAUDE.md) and [smoke testing](https://github.com/sam-hunt/rimworld-l10n/blob/82ac4893f02ba4fd62ae9ad107fa28cf1c712f38/smoke/startup_smoke.py) influenced the short agent instructions and isolated verification process.
 - Merthsoft's Designator Shapes, Scherub's Planning Extended and rabiosus's Draw From Center informed interaction research. [Pathfinding Avoidance](https://github.com/llunak/rimworld-pathfindingavoidance), [the Path Avoid listing](https://steamcommunity.com/sharedfiles/filedetails/?id=3779284077) and [Zombieland's patch audit](https://github.com/pardeike/Zombieland/blob/master/TEST_PATCH_AUDIT.md) informed the routing investigation. No third-party drawing tools or pathfinder are included.

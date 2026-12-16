@@ -1,5 +1,7 @@
 # Working on The Crucible
 
+For workflow or tooling changes, start with [Open Methods](Docs/Open-methods.md) and inspect Shunter’s two examples before designing a new check.
+
 - Read [the build section](README.md) first. Use an isolated copy of the licensed game and a disposable profile for any native test. Verify the early engine log root separately. A save-folder flag alone was insufficient on the tested build. If isolation is unavailable, report the missing native check.
 - Find the relevant row in [Runtime](Docs/Runtime.md). Read the Def and its class together. Keep the package ID, defNames, class namespaces, body indices and saved keys stable across compatible releases.
 - Confirm signatures against the installed 1.7 assemblies before touching Harmony or UnsafeAccessor. Check the original and one unrelated vanilla case. Keep an explanation next to any private API or resource lifetime dependency.
