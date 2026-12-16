@@ -1,0 +1,12 @@
+{
+  "build": "1.7.5028 rev893",
+  "sha256": {
+    "Assembly-CSharp.dll": "2c7329071431f108378cc1d2c2b0d2a3dcebd5d3053d7bd4f60684fd00966919",
+    "UnityStubs.dll": "fa77b238be70aa3fabc6c7b8c67e121ffc1e774fb81ffc17eb650bf318ffa622",
+    "Waylith.dll": "9b9f047f6597b072585a9c2d3198c4e6fec7e547ae829958bea6da9fe05dcbb6",
+    "Waylith.UnityCompat.dll": "60fc0df782c791e7a5c983919b56cac8287e3d6268439cf2ca3d4f1aea29e0e5",
+    "0Harmony.dll": "14f05294c3d35ea3e45b15e73de5ada2e5ffe61c6a867dcefd07dadcea517981",
+    "VEF.dll": "02a6c361619a1817d6ea33f6f74d595fc1c1cb072d7bce141b44d359c297d3a3",
+    "VanillaPsycastsExpanded.dll": "cbe61c510c325f186ab89a0058e1eab1288e83ef0552b61851dcbd5eeb0aaa49"
+  }
+}
