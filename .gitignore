@@ -1,6 +1,8 @@
 /Build/
 /Source/obj/
 /Source/bin/
+/Tools/Inspect/bin/
+/Tools/Inspect/obj/
 /Mod/Assemblies/
 /Mod/About/Preview.png
 /Mod/About/PublishedFileId.txt

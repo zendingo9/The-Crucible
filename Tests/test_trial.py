@@ -2,6 +2,7 @@
 from pathlib import Path
 import tempfile
 import unittest
+import zipfile
 from unittest.mock import patch
 
 import trial
@@ -82,6 +83,32 @@ class TrialTests(unittest.TestCase):
                           AFTER.replace("with mods:", "without list:")]:
             with self.subTest(candidate=candidate), self.assertRaises(ValueError):
                 trial.compare(self.before, self.write("b", candidate), "example.mod")
+
+    def test_package(self):
+        stage = self.root / "Mod"
+        archive = self.root / "candidate.zip"
+        files = {"About/About.xml": b"<ModMetaData/>", "Assemblies/One.dll": b"example"}
+        for name, data in files.items():
+            (stage / name).parent.mkdir(parents=True, exist_ok=True)
+            (stage / name).write_bytes(data)
+
+        def pack(items):
+            with zipfile.ZipFile(archive, "w") as out:
+                for name, data in items.items():
+                    out.writestr("Example/" + name, data)
+            return trial.package(stage, archive, "One.dll")
+
+        self.assertEqual(pack(files)["matching_files"], 2)
+        for change in [{"About/About.xml": b"old"}, {**files, "../private": b"x"},
+                       {**files, "Assemblies/One.dll": b"stale!!"}, {**files, "log": b"x"}, {}]:
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                pack(change)
+        for name in ["About/PublishedFileId.txt", "Assemblies/VEF.dll"]:
+            path = stage / name
+            path.write_bytes(b"x")
+            with self.assertRaisesRegex(ValueError, "unexpected stage file"):
+                pack({**files, name: b"x"})
+            path.unlink()
 
     def test_warmups_excluded_only_from_medians(self):
         table = "seed,old_ms,new_ms,old_B,new_B,identical\n" + "".join(

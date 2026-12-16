@@ -7,6 +7,8 @@ import math
 import os
 from pathlib import Path
 import re
+import stat
+import zipfile
 from statistics import median
 
 
@@ -104,6 +106,57 @@ def mesh(path):
     return {"matching_pairs": len(pairs), "warmups": 4, "medians": result}
 
 
+def package(root, archive, dll):
+    """Compare a single-DLL playable ZIP to a reviewed stage without extracting anything."""
+    if not dll.endswith(".dll") or any(c in dll for c in "/\\:"):
+        raise ValueError("expected a single DLL filename")
+    allowed = {"About": {".txt", ".xml", ".png"}, "Defs": {".xml"},
+               "Textures": {".png"}, "Shaders": {".glsl"}, "Sounds": {".wav"}}
+    assembly = f"Assemblies/{dll}"
+    expected = {}
+
+    def collect(folder):
+        for path in folder.iterdir():
+            info = path.lstat()
+            if stat.S_ISLNK(info.st_mode) or getattr(info, "st_file_attributes", 0) & stat.FILE_ATTRIBUTE_REPARSE_POINT:
+                raise ValueError(f"linked stage entry: {path.name}")
+            if path.is_dir():
+                collect(path)
+                continue
+            name = path.relative_to(root).as_posix()
+            group = name.split("/", 1)[0]
+            if (not stat.S_ISREG(info.st_mode) or name.casefold() == "about/publishedfileid.txt"
+                    or (name != assembly and path.suffix.lower() not in allowed.get(group, set()))):
+                raise ValueError(f"unexpected stage file: {name}")
+            expected[name] = path
+
+    collect(root)
+    if not {"About/About.xml", assembly} <= expected.keys():
+        raise ValueError("missing About/About.xml or expected assembly")
+    if len({name.casefold() for name in expected}) != len(expected):
+        raise ValueError("case collision in stage")
+    with zipfile.ZipFile(archive) as z:
+        seen = set()
+        prefix = None
+        for entry in z.infolist():
+            top, sep, name = entry.filename.partition("/")
+            if (not sep or top.strip(" .") != top or not top or "\\" in entry.filename
+                    or ":" in entry.filename or any(p in ("", ".", "..") for p in name.split("/"))
+                    or entry.orig_filename != entry.filename or stat.S_ISLNK(entry.external_attr >> 16)):
+                raise ValueError(f"expected regular files under one mod folder: {entry.filename}")
+            prefix = prefix or top
+            if prefix != top or name in seen or name not in expected:
+                raise ValueError(f"unexpected or repeated ZIP entry: {entry.filename}")
+            seen.add(name)
+            with z.open(entry) as packed, expected[name].open("rb") as local:
+                if (entry.file_size != expected[name].stat().st_size or
+                        hashlib.file_digest(packed, "sha256").digest() != hashlib.file_digest(local, "sha256").digest()):
+                    raise ValueError(f"content differs: {name}")
+        if seen != expected.keys():
+            raise ValueError(f"missing from ZIP: {sorted(expected.keys() - seen)}")
+    return {"folder": prefix, "matching_files": len(seen), "assembly": assembly}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest="command", required=True)
@@ -117,13 +170,19 @@ def main():
     pairs = sub.add_parser("mesh", help="verify Caldera's paired construction table")
     pairs.add_argument("csv", nargs="?", type=Path,
                        default=Path(__file__).parent / "Docs/Data/Paired-mesh.csv")
+    pack = sub.add_parser("package", help="compare a reviewed mod folder to a files-only playable ZIP")
+    pack.add_argument("root", type=Path)
+    pack.add_argument("archive", type=Path)
+    pack.add_argument("dll", help="expected mod DLL filename")
     args = parser.parse_args()
     try:
         if args.command == "logs":
             report = compare(args.control, args.candidate, args.added)
+        elif args.command == "package":
+            report = package(args.root, args.archive, args.dll)
         else:
             report = inputs() if args.command == "inputs" else mesh(args.csv)
-    except (OSError, ValueError, KeyError, TypeError, csv.Error) as exc:
+    except (OSError, ValueError, KeyError, TypeError, csv.Error, zipfile.BadZipFile, RuntimeError) as exc:
         parser.error(str(exc))
     print(json.dumps(report, indent=2))
     if args.command == "logs" and any(run["error_lines"] for run in report.values()):
