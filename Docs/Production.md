@@ -1,27 +1,27 @@
-# Building a recognisable effect
-
-Follow one cast at ordinary colony zoom. Where should the eye go first? When does the player still have time to cancel? Which part can still hurt someone? Those questions determine the scale and the clock before a colour is chosen.
-
-## Start with the actual contact
-
-For [Cinderbrand](../Source/Cinderbrand/BrandLights.cs) the eye should land on one pawn. The caster filament is fine, the contrast is concentrated at the recipient and the centre is dark. Read the masks in [Brand.frag.glsl](../Mod/Shaders/Brand.frag.glsl) from the centre out. Cover the connecting filament in a screenshot. The hit should still be legible. Inspect the moment just before impact too. A white centre held throughout the windup would leave nowhere for the impact to go.
-
-[Prominence](../Source/Prominence/Prominence.cs) needs the opposite composition. Look across the whole front and put a wall through one side. Compare the preview, [visibility mesh](../Source/Prominence/SightSurface.cs) and pawn contacts on both sides. A painted crescent alone cannot explain the safe space behind an obstruction.
-
-For [Caldera](../Source/Caldera/Caldera.cs), put four ticks on a timeline relative to the vent's own clock. First contact is 24. The larger rupture is 228. The last of sixteen damage passes is 534. The column stops at 568. The remaining light is cooling ground. Stretching two instantaneous hits to fit a long picture gave little reward for moving out early. Repeated sampling made the same picture useful to a player making that decision. Keep the visual and sound cues tied to those constants.
+# Waylith effects and asset recipes
 
 ## Materials at play scale
 
-Follow [afbqwer’s shield renderer into Cinderbrand](Open-methods.md#draw-in-world-space) for the world-space convention, draw call and licence notice.
+**afbqwer’s More Shader Visuals** supplied the world-space interface and vertex conventions under [MIT](https://github.com/afbqwer/Rimworld-VisualTweaks-mod/blob/63b0e018666ce6662603dcf170c3ca7929fc7a23/LICENSE). Keep the full [notice](../Mod/About/ShaderNotice.txt) with derivatives. Compare [ShieldDomeRenderer](https://github.com/afbqwer/Rimworld-VisualTweaks-mod/blob/63b0e018666ce6662603dcf170c3ca7929fc7a23/Source/Base/Shield/ShieldDomeRenderer.cs#L616-L633) and [shield vertex stage](https://github.com/afbqwer/Rimworld-VisualTweaks-mod/blob/63b0e018666ce6662603dcf170c3ca7929fc7a23/Shaders/VisualTweaksShieldDome.vert.glsl) with [Brand.vert](../Mod/Shaders/Brand.vert.glsl). Transform by the model matrix, pass world XZ to fragments and project by `ViewProj`. Plane UV orientation cannot mirror a world-space hit.
 
-- [HearthLight](../Source/Hearth/HearthLight.cs) and [Hearth.frag](../Mod/Shaders/Hearth.frag.glsl) separate the hovering focus from its surroundings. An earlier attempt to redirect wide skirts around furniture made the free side busier. Test each neighbour in turn, then furnish all four. Keep the motion close to the anchor. Check a minute of ordinary use with the sound up.
-- [Blackglass](../Source/Blackglass/Sheet.cs) is one fracture pattern seen through a footprint. Inspect the same part of [the material](../Mod/Shaders/Glass.frag.glsl) across a cell boundary and along a one-cell strip. Raised crystals and a thick rim made a passable floor read as a barricade. Test tiny shapes as well as a broad disk.
-- [The Core](../Source/Obsidian/Furnace.cs) needs to communicate an order change even when its name is hidden. Compare [the plate shapes](../Mod/Shaders/OC.frag.glsl) with and without Reforge and Stoke. A pretty glow that flattens the gap between plates loses that information.
-- Trace a shader from its XML ShaderDef to its vertex inputs and its fragment uniforms. The vertex and fragment stages live under [Shaders](../Mod/Shaders/). Keep the coordinate convention, texture channel packing, queue and blend mode together. In 1.7 the engine consumes the GLSL directly. Recompiling a C# assembly alone will not deploy a changed shader.
+[ShaderDef](../Mod/Defs/Cinderbrand.xml) binds both GLSL stages, queue and blend. [BrandLights.Draw](../Source/Cinderbrand/BrandLights.cs) supplies `_Point`, `_Origin` and `_Frame` to [Brand.frag](../Mod/Shaders/Brand.frag.glsl) via `DrawPropertyBlock`. Waylith consumes the shipped GLSL directly. Deploy it with the DLL. No shader mod is required. The materials, colour, motion and spell effects are studio work.
+
+| Failure or constraint on 1.7.5028 | Implementation and discriminating check |
+|---|---|
+| Opaque white instead of pawn alpha | Waylith substituted white for a main render texture supplied per draw. Bind the atlas on the **material**. [Mantles.Draw](../Source/Temper/Mantles.cs) passes each draw’s UV cut and posture separately. [Temper.body](../Mod/Shaders/Temper.frag.glsl) guards a two-texel border and flips Y **after** mapping into the atlas. |
+| Stale silhouette at close zoom | Individual pawn layers can bypass atlas refresh. Check the indexed dirty flag and verify private `PawnRenderer.GetBlitMeshUpdatedFrame`. Compare posture and rotation across zooms. |
+| No fragment material clock in vertex stage | [Vent](../Source/Caldera/Caldera.cs) passes 1 + FilmAge/60 on an otherwise unused Y scale. [Ejecta.vert](../Mod/Shaders/Ejecta.vert.glsl) subtracts 1 from `modelMatrix[1][1]`. This assumes that basis remains free. Pause, cull and resume the seeded batch. |
+| First material draw delays impact | BrandLights primes a transparent sample on the first map draw. Compare [module creation against surrounding frames](Measurements.md#repeating-a-useful-comparison). Include the moved setup cost. |
+
+## Contact and readability
+
+- Cinderbrand concentrates contrast at the recipient. Hide the thin filament and compare the dark centre immediately before and after contact. [Prominence](../Source/Prominence/Prominence.cs) uses a [visibility mesh](../Source/Prominence/SightSurface.cs). Compare preview, front and hits across a wall.
+- Caldera’s two-hit prototype gave little benefit for leaving early. Sixteen samples now span vent ages 24–534 at 34-tick intervals. Radius expands at 228. Column stops at 568. Cooling light deals no further hits.
+- At colony zoom, redirecting [Hearth’s skirts](../Source/Hearth/HearthLight.cs) around furniture crowded the free side. Test four furnished sides. Raised rims made [passable glass](../Mod/Shaders/Glass.frag.glsl) look blocked. Compare one-cell strips and seams. Preserve gaps between [Core plates](../Mod/Shaders/OC.frag.glsl) so channel changes read without labels.
 
 ## Regenerate the artwork
 
-The shader inputs and icons in [Textures](../Mod/Textures/) are the release originals. The optional tools below write into Build/Mod/Textures. Use Python 3.12 with NumPy and Pillow. Caldera additionally needs SciPy. From the repository root run each desired recipe in a separate process.
+Run individual recipes from the root with Python 3.12, NumPy and Pillow. Outputs go to `Build/Mod/Textures`. Caldera also needs SciPy. The release assets already ship in [Textures](../Mod/Textures/).
 
 ```console
 python -B Art/blackglass.py
@@ -33,15 +33,15 @@ python -B Art/flow.py
 python -B Art/caldera.py
 ```
 
-The first five produce utility graphics. [Flow](../Art/flow.py) carries two densities and a shear channel through a 128-square solver. Inspect the last atlas frame next to the first. The pre-roll joins them without stopping the motion. [CrimsonFlow](../Mod/Shaders/CrimsonFlow.frag.glsl) reads that data at the moving contact. Treat the RGB values as data when exporting.
+The first five generate utility graphics. [Flow](../Art/flow.py) packs two densities and shear into RGB on a 128² solver. Preserve data channels. Pre-roll joins the last frame to the first without stalling. [CrimsonFlow](../Mod/Shaders/CrimsonFlow.frag.glsl) samples at the moving contact.
 
-[Caldera](../Art/caldera.py) consumes its seeded field in order. Leave the first rock pass in place even though [plates.py](../Art/plates.py) ultimately replaces Scoria with the relief, fire and coverage map. Omitting the first pass changes the random stream for Mantle. All 18 procedural PNGs matched the originals byte for byte on Windows x64 with Python 3.12.16, NumPy 2.3.5, Pillow 13.0.0 and SciPy 1.16.3. After running the seven commands above, use `python check.py --textures` to compare them. A different PNG encoder may change bytes without changing pixels.
+[Caldera](../Art/caldera.py) must run the first rock pass even though [plates.py](../Art/plates.py) replaces Scoria with relief, fire and coverage. Skipping it shifts Mantle’s random stream. `python check.py --textures` matched all 18 generated PNGs byte-for-byte on Windows x64, Python 3.12.16, NumPy 2.3.5, Pillow 13.0.0, SciPy 1.16.3. Check decoded pixels if encoder versions differ.
 
-The ten path icons and background are final raster crops, not generated by the control scripts. [Tree.svg](../Art/Tree.svg) places them as editable linked images. Preserve the relative folders. [import_sheet.py](../Art/import_sheet.py) records the exact boxes for the included 1536 by 1024 [source sheet](../Art/Sheet.png). Run `python -B Art/import_sheet.py Art/Sheet.png` from the repository root. The sheet’s centre panel is an early concept. Use the release tree for prerequisite connections. All eleven reimported images matched the accepted pixels. The original art board is unnecessary to build. [Cover-template.svg](../Art/Cover-template.svg) expects a separately cleared, already titled 1600 by 900 frame named gameplay.png beside it. The template adds the subtitle. It deliberately contains no game screenshots or embedded fonts.
+Separately, `python -B Art/import_sheet.py Art/Sheet.png` reproduced the ten icons and background pixel-for-pixel from the [1536 × 1024 concept](../Art/Sheet.png). Preserve [crop boxes](../Art/import_sheet.py) and [Tree.svg](../Art/Tree.svg) relative paths. XML defines final prerequisites. [Cover-template.svg](../Art/Cover-template.svg) needs a separately cleared, titled 1600 × 900 `Art/gameplay.png`. No gameplay imagery is bundled in the source tree.
 
 ## From a sound sketch to a game clip
 
-Try the smallest render first. The only external audio production library needed is NumPy. The render entry point loads the following local files as a single score, so run it instead of executing an individual score file.
+[render.py](../Audio/render.py) loads the scores together. Only NumPy is required beyond Python. The first command can run alone.
 
 ```console
 python -B Audio/render.py Cinderbrand
@@ -50,9 +50,9 @@ python -B Audio/render.py
 python check.py --renders
 ```
 
-1. [Instruments](../Audio/instruments.py) seeds each clip by its name. Audition a brief noise onset, a resonating body and its decay separately. In [score1](../Audio/score1.py) compare how Quench draws energy inward with the sharper point of Cinderbrand. Hearth has short interaction cues and no persistent drone.
-2. [Score2](../Audio/score2.py) gives the guardian a heavy plate sound and the ground a brittle one. The four [dry fractures](../Audio/Dry/) are original generated PCM. The Blackglass layer fades in over 127 ms starting at 146 ms, preserving the new attack. [fractures.py](../Audio/fractures.py) reconstructs those inputs into Build/Dry. Rendering reads the checked-in originals so the first command works alone.
-3. [Score3](../Audio/score3.py) separates the Lance's sustained tone from its impacts. Check [the pitch curve](../Mod/Defs/CrimsonSound.xml) against [the beam](../Source/CrimsonLance/Beam.cs). The beam updates LanceIntensity, strikes at ages 36, 136, 236 and 336 and supplies a separate final release. Stop the job mid-channel. The sustained sound should stop without the successful ending.
-4. The mastering function seeds reflections, softens peaks and folds surplus loop audio over the beginning with complementary square-root weights. It writes 48 kHz mono float masters to Build/Masters before applying triangular dither for 16-bit game WAVs in Build/Mod/Sounds. Compare against [Inventory.csv](../Audio/Inventory.csv). Exact hashes are useful on the tested stack. If numerical libraries differ, inspect the waveform and the sample difference before blaming a musical change.
+- [Instruments](../Audio/instruments.py) seeds by clip name. [Score 1](../Audio/score1.py) separates Quench’s inward draw from Cinderbrand’s attack. Hearth has no persistent drone.
+- [Score 2](../Audio/score2.py) fades the Blackglass layer in over 127 ms starting at 146 ms to preserve the new attack. [fractures.py](../Audio/fractures.py) rebuilds four PCM tails under `Build/Dry`. Rendering reads the [checked-in originals](../Audio/Dry/).
+- [Score 3](../Audio/score3.py) separates the [Lance loop](../Mod/Defs/CrimsonSound.xml) from [impacts](../Source/CrimsonLance/Beam.cs) at 36, 136, 236 and 336. Check `LanceIntensity`, reload mid-loop, cancel without a completion cue. Anneal’s explicit cancel and job finish must produce only one unlink.
+- Seeded reflections, softened peaks and complementary square-root loop crossfades precede 48 kHz mono float masters in `Build/Masters`. Triangular dither precedes PCM16 in `Build/Mod/Sounds`. [Inventory](../Audio/Inventory.csv) covers all 58 pairs. Compare decoded samples across numerical stacks.
 
-Listen in game at ordinary volume, near and far, then trigger two casts over the same fight. A striking isolated transient can mask the next warning. Check the SoundDef's voice limit, variants and distance before raising gain. Save mid-loop and listen again on reload. The gameplay state can be restored, but a playing sound handle belongs to its original session.
+In the overlap trial Caldera’s upper air band masked the incoming Prominence crest. Check distance, voice caps and variants at ordinary volume. Sustainers follow tick maintenance. At fast-forward one-shot tails can overlap. Preserve original takes, format, licence, float masters and delivery hashes. [Capture limits](Measurements.md#recording-without-misleading-the-viewer).

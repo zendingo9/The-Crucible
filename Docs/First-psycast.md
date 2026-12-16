@@ -1,49 +1,31 @@
-# Your first psycast, from a click to a burn
+# First psycast · registration to payment
 
-**Goal** — turn a click on a pawn into one paid hit, with a visible warning that disappears if the order is interrupted. Work in a disposable checkout. Compile [the unchanged mod](../README.md) and try Cinderbrand once before editing.
+The Vanilla Expanded links below are inspected source snapshots. Check the installed VEF and VPE bodies, especially overload dispatch and extension order. [Rimgate’s target checks](https://github.com/mrdav30/Rimgate/blob/407ed35568aed5d8c298b5e190c83466026ed707/.agents/skills/rimworld-modding/SKILL.md#L14-L37) apply when About.xml, LoadFolders.xml, build references and the loaded assembly disagree.
 
-## 1. Trace one name
+## Registration and progression
 
-Open [Cinderbrand.xml](../Mod/Defs/Cinderbrand.xml). The first node is a VEF ability. Its defName, `PSII_Cinderbrand`, identifies it in the game and in saved ability lists. Its abilityClass is the full C# type `Crucible.Cinderbrand.Cinderbrand`. Its icon path is relative to Textures, without the file extension.
+- [Path](../Mod/Defs/Crucible.xml) → [Cinderbrand’s first AbilityDef](../Mod/Defs/Cinderbrand.xml). For this VPE integration set `abilityClass` to the full type, use the VPE command and assign `AbilityExtension_Psycast.path`. [PsycasterPathDef.ResolveReferences](https://github.com/Vanilla-Expanded/VanillaPsycastsExpanded/blob/4c3e05c02459a174a6cc07968f1c1a71fe1caff7/1.7/Source/VanillaPsycastsExpanded/PsycasterPathDef.cs#L88-L125) finds abilities by extension, groups by level and sorts by order. An empty path reaches `Max` before the empty check. [Path XML](https://github.com/Vanilla-Expanded/VanillaPsycastsExpanded/blob/4c3e05c02459a174a6cc07968f1c1a71fe1caff7/1.7/Defs/PsycasterPathDefs/Paths.xml#L1-L11) supplies tab and backgrounds.
+- [PrereqsCompleted](https://github.com/Vanilla-Expanded/VanillaPsycastsExpanded/blob/4c3e05c02459a174a6cc07968f1c1a71fe1caff7/1.7/Source/VanillaPsycastsExpanded/AbilityExtension_Psycast.cs#L37-L56) accepts **any** listed parent. Recursive grants traverse **all** parents. Test actual purchases with developer bypass disabled. [Blackglass](../Mod/Defs/Blackglass.xml) passed with Anneal alone or Lance alone and failed with neither. Path locks are separate.
+- [VPE target validation](https://github.com/Vanilla-Expanded/VanillaPsycastsExpanded/blob/4c3e05c02459a174a6cc07968f1c1a71fe1caff7/1.7/Source/VanillaPsycastsExpanded/AbilityExtension_Psycast.cs#L184-L206) rejects a zero-sensitivity pawn when `psychic` is true. Cinderbrand sets it false and scales power from the **caster**. Zero caster sensitivity still blocks activation.
+- For an independent spell, change package, Def, namespace and assembly identities. Keep only the path, one ability, required art and one subclass. [Cinderbrand](../Source/Cinderbrand/Cinderbrand.cs) pulls in BrandLights, pain and [Thermal](../Source/Thermal.cs), which references [TemperDefs](../Source/Temper/Temper.cs). Fixed power needs none of those. [check.py](../check.py) hardcodes seven tiers, ten abilities, branch parents, dynamic textures and the complete sound inventory.
 
-The VPE extension points to `PSII_Crucible` in [Crucible.xml](../Mod/Defs/Crucible.xml). The path selects the **Psycast Studio** tab. The extension supplies level, placement, focus and heat. The command uses VPE's ordinary psycast gizmo. Keep its single pawn target and line-of-sight requirement while experimenting.
+## Order and commitment
 
-At baseline, the first XML block gives a range of 22, power 8, a 27-tick windup and a 150-tick cooldown. At normal speed, divide by 60 to get 0.45 and 2.5 seconds. The extension charges 0.02 focus and 8 heat. If the power changes, update the human-readable description as well.
+1. [Ability.CreateCastJob → StartAbilityJob](https://github.com/Vanilla-Expanded/VanillaExpandedFramework/blob/d43d0951b7cd3ea4d9ed5264aa6a6ac67a2da0c8/Source/VEF/Abilities/Misc/Ability.cs#L417-L452) checks extension `Valid`, runs `PreCast` and stores the cast and targets. The caravan branch calls `Cast` directly. This trace assumes a spawned caster. [VPE IsEnabledForPawn](https://github.com/Vanilla-Expanded/VanillaPsycastsExpanded/blob/4c3e05c02459a174a6cc07968f1c1a71fe1caff7/1.7/Source/VanillaPsycastsExpanded/AbilityExtension_Psycast.cs#L63-L116) is reached through `Valid` at order time. It checks focus, heat and channel state.
+2. [VFEA_UseAbility](https://github.com/Vanilla-Expanded/VanillaExpandedFramework/blob/d43d0951b7cd3ea4d9ed5264aa6a6ac67a2da0c8/1.7/Defs/Abilities/GeneralAbilityDefs.xml#L15-L19) → [JobDriver_CastAbilityOnce.MakeNewToils](https://github.com/Vanilla-Expanded/VanillaExpandedFramework/blob/d43d0951b7cd3ea4d9ed5264aa6a6ac67a2da0c8/Source/VEF/Abilities/AI/JobDrivers/JobDriver_CastAbilityOnce.cs#L42-L82). Refresh warning marks from `WarmupToil` so interruption stops them. Anchor the hit to the impact cell when the pawn moves. [CompAbilities](https://github.com/Vanilla-Expanded/VanillaExpandedFramework/blob/d43d0951b7cd3ea4d9ed5264aa6a6ac67a2da0c8/Source/VEF/Abilities/Comps/CompAbilities.cs#L107-L112) scribes cast references. A second pending strike in the renderer can replay after interruption or reload.
+3. In `Cast`, resolve the original pawn again. Check life, map, visibility, [range and sight](https://github.com/Vanilla-Expanded/VanillaExpandedFramework/blob/d43d0951b7cd3ea4d9ed5264aa6a6ac67a2da0c8/Source/VEF/Abilities/Misc/Ability.cs#L791-L830), then power. `ValidateTarget` does **not** repeat the caster affordability test in these sources. Explicitly decide whether to recheck it.
+4. [base.Cast(targets)](https://github.com/Vanilla-Expanded/VanillaExpandedFramework/blob/d43d0951b7cd3ea4d9ed5264aa6a6ac67a2da0c8/Source/VEF/Abilities/Misc/Ability.cs#L535-L556) sets cooldown and dispatches extensions. The [single-target overload](https://github.com/Vanilla-Expanded/VanillaExpandedFramework/blob/d43d0951b7cd3ea4d9ed5264aa6a6ac67a2da0c8/Source/VEF/Abilities/ModExtensions/AbilityExtension_AbilityMod.cs#L37-L45) forwards to [VPE Cast](https://github.com/Vanilla-Expanded/VanillaPsycastsExpanded/blob/4c3e05c02459a174a6cc07968f1c1a71fe1caff7/1.7/Source/VanillaPsycastsExpanded/AbilityExtension_Psycast.cs#L118-L125). [UseAbility](https://github.com/Vanilla-Expanded/VanillaPsycastsExpanded/blob/4c3e05c02459a174a6cc07968f1c1a71fe1caff7/1.7/Source/VanillaPsycastsExpanded/Hediff_PsycastAbilities.cs#L116-L120) calls `TryAddEntropy` then debits focus without branching on its result. Call base once, then apply one effect. Measure the payment and damage calls before recovery, armour or absorbed hits obscure them.
 
-## 2. Make a small working variant
+## Discriminating tests
 
-Keep the existing first node for this exercise. In the first AbilityDef only, change the label to **test brand** and the range to 12. Leave the identifier, class and extension alone. Restart the isolated game, grant or learn the path and that ability, and aim at pawns 11 and 13 cells away. The nearer pawn should be in reach. If the old label remains, check which copy was loaded before editing any C#.
+Proposed checks for a single-target cast. Use a neutral-cost caster. For Cinderbrand (27-tick wait, 150-tick cooldown) one payment is 0.02 focus and 8 heat, then one burn call. A surviving flesh pawn gets at most one extra pain condition, scaled by penetration and refreshed on repeat. Compare a mechanoid and a fully absorbed hit. If a changed XML label stays stale, identify the loaded copy before debugging C#.
 
-Next, open [Cinderbrand.cs](../Source/Cinderbrand/Cinderbrand.cs). Read `Eligible`, `ValidateTarget`, `WarmupToil` and `Cast` in that order. The player can target another eligible pawn even when it is friendly. The engine and framework handle ordinary eligibility. The extra check protects against stale targets after the wait. Here is the essential sequence, abridged from the working class.
+| Change during a normal order | Expected or unresolved |
+|---|---|
+| Visible target stays valid | One payment, one hit |
+| Cancel halfway or break sight beyond **all lean angles** | Neither, including after the scheduled end |
+| Save halfway, restart, load off camera without reordering | Neither before save, one of each after completion |
+| Effective range 12, cardinal distances 11/12/13 | Pinned VEF uses strict `<`. Only 11 predicted. Use 21/22/23 at range 22. |
+| Focus becomes insufficient or heat headroom disappears mid-wait | Unverified. Test separately. Record cooldown, both resource deltas and effect count. A clean abort is a proposed rule, not established behaviour. |
 
-```csharp
-if (!Eligible(who) || !ValidateTarget(who, false)) return;
-float power = GetPowerForPawn();
-if (power <= 0) return;
-base.Cast(targets);
-pawn.Map.GetComponent<BrandLights>().Strike(pawn, who);
-var result = who.TakeDamage(new DamageInfo(
-    DamageDefOf.Burn, power, 0f, instigator: pawn, intendedTarget: who));
-```
-
-`base.Cast` hands the transaction to the framework once. The light and injury are subsequent consequences. A sound, render pass or repeated targeting callback is a poor place to spend resources.
-
-## 3. Give the variant a distinct effect
-
-The existing ability favours pain. For an instructive comparison, make the test brand purely an injury. In its Cast method keep the TakeDamage call, discard its return value and remove the remainder of that method after the call. Keep the other classes and XML intact for this test. Update the description and rebuild. On a fresh target the ordinary injury can still hurt. The temporary **searing pain** condition should now be absent.
-
-Compare with the original. It checks for a surviving flesh target and actual damage dealt, scales the extra pain with the penetrating fraction, then refreshes one hediff. Its saved offset and native age survive loading. A second parallel damage system would bypass the defences the test is intended to exercise.
-
-## 4. Follow the light and the sound
-
-[BrandLights](../Source/Cinderbrand/BrandLights.cs) puts short-lived marks on the map. The wait toil refreshes a gather mark. Cancel the order and that refresh stops. On contact the effect records a position so the embers remain at impact when the pawn continues moving. The underlying job and injury are authoritative even when the camera looks elsewhere.
-
-The ShaderDef below the ability binds [Brand.vert.glsl](../Mod/Shaders/Brand.vert.glsl) and [Brand.frag.glsl](../Mod/Shaders/Brand.frag.glsl). Compare the C# names `_Point`, `_Origin` and `_Frame` with the shader block. Follow the two SoundDefs to [the actual clips](../Mod/Sounds/Cinderbrand/) and [the score](../Audio/score1.py). A new sound is optional. One reliable hit matters more than a second layer of effects.
-
-## 5. Test and take ownership
-
-- Interrupt during the windup and try a target that moves behind a wall. Check the health log, focus and heat. An interrupted warning must never deliver a delayed hit.
-- Compare a normal target, a resistant target and a mechanoid. Check for a single injury event, no direct fire, and no extra pain condition on a mechanoid. Observe a second cast on the same target before the first glow finishes.
-- Pause during the wait, save, restart and load. Resume off camera. Check the injury once and compare against the original.
-
-For an independent project, start from a fresh package and a fresh test save. Choose your own package ID, defName prefix, namespace and assembly name. Keep your path and first ability, then add only their required classes, declarations and assets. A simple first effect can omit the custom shader, light calls, pain class and sound declarations. If you keep them, rename the matching DefOf fields and XML entries together. Check [permissions](../PROVENANCE.md) before distributing any derived material. Never load the exercise and the original with identical identifiers.
+[Channel, reservation and reload cases](Persistence.md) · [Native isolation](Native-trials.md#before-launching)

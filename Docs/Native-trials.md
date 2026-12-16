@@ -1,73 +1,75 @@
-# A useful native test in a disposable colony
-
-Target a specific installed build. The observations below are from the Windows Waylith renderer in RimWorld 1.7.5028 rev893. Recheck private APIs and paths on another version. [Build instructions](../README.md) list the required mods.
+# Native verification · Windows Waylith 1.7.5028 rev893
 
 ## Before launching
 
-Start with [Shunter’s startup test and our isolation checks](Open-methods.md#isolate-the-first-launch) before automating a launch.
+- Use a **disposable account or VM**, licensed game copy, copied dependencies, separate Mods, mod list, config and saves. Disable cloud sync. Exclude publishing credentials and links back to the installation. Deny writes to ordinary game and profile paths. Inventory protected files before and after, including caches and logs. Stop on unexpected writes or uncertain isolation.
+- `-savedatafolder` alone left early logs under the normal profile. Check `RimWorldWaylith.Bootstrap.ResolvePersistentDataRoot`, `ResolveEarlyLogRoot` and `ResolveLogDataRoot` separately before launch. Verify actual log headers, config and save locations on a disposable start and exit. Identify the writing process from the launch header if another installation rotates a log.
+- Pin Harmony → Core → Royalty → VEF → VPE. Boot to a usable menu, then repeat with one staged copy of the candidate. An empty remembered expansion list enabled extra owned DLC on first run. Verify actual packages and order, loaded folder and DLL hash. Compare new warnings and errors using stack frames, display names and unresolved Def references in XML. Leave unexplained errors open. Test optional integrations one at a time with and without the candidate.
+- Record build, mod versions, seed, weather, time, camera, gear, stats and order ticks. [Build instructions](../README.md#build-a-local-mod). `python trial.py inputs` reads Version.txt and hashes the seven references at the two environment roots. [Reference hashes](Data/Inputs.json) are a 16 December 2026 local inventory. VEF 1.1.9.0, VPE 1.1.0.0 and the Harmony library matched the retained temperature trial copies by SHA-256. This identifies disk files only.
 
-Use a licensed test installation in a disposable OS account or isolated virtual machine with its own profile. Keep the ordinary profile inaccessible for writes. Copy required dependencies into the test library. Never stage by changing the live mod list. Reject links or junctions back into the ordinary installation. Use a fresh seed, no cloud synchronisation and no Workshop publishing credentials.
+## Compare two loads
 
-Check the location of **early boot logs** as well as the save and config folders. In this version a save-data argument alone could leave logs under the normal profile. ResolvePersistentDataRoot, ResolveEarlyLogRoot and ResolveLogDataRoot are separate places to check. Verify a disposable start and exit before building a test suite. Compare a before/after inventory of protected directories, including logs and caches. Stop on unexpected writes.
+```console
+python trial.py logs control.log candidate.log --added PsycastStudioII.Crucible
+```
 
-Record the loaded build, active packages, mod hash, map seed, camera, time of day, equipment, caster stats and order ticks. Confirm the active expansions after first start. In a fresh profile, an empty remembered expansion list allowed additional owned DLC to be enabled. A successful run with that list would not establish the advertised minimum.
+[trial.py](../trial.py) is read-only, standard library, Python 3.11+. [Synthetic cases](../Tests/test_trial.py) cover rejected inputs. Supply two fresh, closed Waylith logs, one colony start or load per process. The menu alone lacks the map’s active list. Omit `--added` for the same package order. Exit 2 rejects unusable evidence or unexpected list/build changes. Exit 1 reports error lines in either session. Exit 0 still requires checking warning groups, expected DLC, stage identity, log completeness and actual behaviour. Two equally wrong profiles can match. Keep local diagnostics private.
+
+## Startup research
+
+Shunter’s [repository guidance](https://github.com/sam-hunt/rimworld-l10n/blob/82ac4893f02ba4fd62ae9ad107fa28cf1c712f38/CLAUDE.md) separates shared engines from per-mod configuration in a localisation family. His [startup test](https://github.com/sam-hunt/rimworld-l10n/blob/82ac4893f02ba4fd62ae9ad107fa28cf1c712f38/smoke/startup_smoke.py) documents BetterTradersGuild installing a Harmony detour in a mod constructor. Compilation triggered Choose Where To Land’s static initialiser before Def loading. The arrival mode stayed null. Personal-list noise concealed the error. Require positive completion evidence as well as a clean minimal control.
+
+**Do not run this launcher against a personal installation.** The [shim](https://github.com/sam-hunt/rimworld-l10n/blob/82ac4893f02ba4fd62ae9ad107fa28cf1c712f38/smoke/SHIM_TEMPLATE.py) sets package and integration patterns. The imported [refresh helper](https://github.com/sam-hunt/rimworld-l10n/blob/82ac4893f02ba4fd62ae9ad107fa28cf1c712f38/refresh/refresh_expectations.py#L221-L244) assumes WSL, Windows executables and `RIMWORLD_PATH`. It can pick the last matching user config. The workflow swaps settings and deletes prior logs. The local [L10nProbe](https://github.com/sam-hunt/rimworld-l10n/blob/82ac4893f02ba4fd62ae9ad107fa28cf1c712f38/probe/README.md) loads last, dumps the in-memory queue and signals shutdown. The `-l10nprobe` run also checks `Player.log` for exceptions. Shunter reports missing severity in 1.6 file logs. Waylith records levels but a missing or truncated probe dump still invalidates checks requiring it.
 
 ## Smoke test
 
-1. Use only Core, Royalty and the declared dependencies. Count ten abilities in the path. Learn Cinderbrand and Quench, then take each branch on a separate pawn. Either final branch ability should allow Blackglass. Check a blocked purchase too.
-2. Put a fueled fixture, a burning pawn and a wall in the same courtyard. Compare the two sides of the wall after Quench. Record fuel just after banking and again after a cold reload. A normal flick action should restore the flame. Confirm that a neighbour of the same definition remains lit.
-3. Put a Hearth in a furnished room. Change the target, open a door and then dismiss it. Watch the minimum neural heat separately from current heat. A hot caster need not return to zero. Test two anchors, dismiss in reverse order, then repeat after a reload.
-4. Send melee opponents through a one-cell door while the summoner retreats. Inspect the Core's Health tab under Guard and Hold. Begin Reforge on a damaged Core, save during the ramp, restart and reload. Switch to Stoke, then cancel. The same defensive order and post should return.
-5. Order moving pawns across a Lance and through a glass field. Turn the camera away. Compare otherwise identical ground with and without glass. Record path choice separately from actual traversal ticks. Check beam interruption, a large multi-cell object, targets leaving early and a friendly crossing.
-6. Place a glass disk beneath an advancing group. Cast Caldera as they enter. Save with the vent active. Check the second radius and cooling separately. Repeat with Prominence still visible and go straight to the menu. Test map disposal as well as ordinary expiry.
+[Cast controls](First-psycast.md#discriminating-tests) · [Fresh-process reload matrix](Persistence.md#reload-probes) · [UI, fixture and routing failures](Runtime.md#failures-reproduced-in-development)
+
+Check ten abilities, both legal branches and a blocked purchase in the real tab. Pair a burning pawn with a walled-off fixture. Order a retreat while the Core guards a one-cell gap. Compare Lance crossing a moving ally and a multi-cell object. Send a raid across glass into Caldera, then separate direct contacts from ordinary fire. Check off camera, interrupt during use and abandon the map with live effects.
 
 ## Observed release checks
 
-These are specific regression checks, not a claim that every scenario above was repeated. A private observer issued normal game orders and inspected live objects. Reopening a save meant starting a new game process.
+Private observer, normal game orders in staged encounters. Each reload started a new process. Earlier candidates and fixes are identified where relevant.
 
-| Check | Observed |
+| Trial | Evidence and limit |
 |---|---|
-| Active vent and wave on menu return | On the earlier build both mesh fields still referenced live meshes after disposal. With [the ownership fix](../Source/CastMeshes.cs) both were detached and both original objects reported destroyed. Compare at the same tick, 570, before natural expiry. |
-| Earlier build's mid-cast save | Restored both effects and 81 glass plates on the revised build. All had expired by the late check. |
-| Core, Anneal and Hearth | Reforge resumed partway through its ramp and reached full reinforcement. Stoke then cancellation restored the prior Hold post. Dismissing one Hearth changed the minimum from six to zero. |
-| Lance | The live beam survived a restart and disappeared at the later check. This tests persistence and expiry. It does not measure every partial exposure. |
-| Minimum dependencies | Ten abilities registered with Biotech off. A Core spawned. Campfire, torch and brazier stayed dark with the same fuel across a restart. The native flick operation relit all three without removing fuel. The observer completed the flick, so this does not test a colonist's trip to each fixture. |
+| Menu return at tick 570 | Both Prominence and Caldera still owned live meshes after map disposal in the control. Individual `DeSpawn` calls were skipped. Force a visible draw first to allocate both meshes. Capture both fields and original objects before leaving. [CastMeshes.Dispose](../Source/CastMeshes.cs) runs before the lister clears. Both fields detached and both objects reported destroyed. Keep release idempotent on normal expiry. This establishes missed cleanup only. |
+| Earlier build’s save | Vent, wave and 81 plates restored together. Wave gone by +660, all expired by +1,570. |
+| Reforge and Hearth | Reforge reached full reinforcement after restart. Stoke then cancellation restored Hold. Dismissal returned minimum heat from 6 to 0. |
+| Lance | Active on reload, gone at +230. Partial exposures require separate checks. |
+| Biotech off | Ten abilities registered. Core spawned. Campfire, torch and brazier remained dark across restart. Native flick completion relit all three with unchanged fuel. Observer completed the flick without testing a colonist’s journey. |
 
-Separate simulation and presentation. A live beam needs its age, participants and unfinished exposure. A mesh can be rebuilt from the cast. A sound can resume from current state. [Runtime](Runtime.md) points to the different owners. For new work, always include a cancelled cast, an off-camera cast and a return to the menu while the effect is still alive.
+For a growth claim repeat warm load/exit cycles at the same checkpoint. Separate native destruction, managed retention, [voices](../Source/Voices.cs) and map registrations. [Furnace](../Source/Obsidian/Furnace.cs) keeps per-map lists but shares its quad and materials across maps.
+
+[YetAnotherOptimizer’s 1.6 guidance](https://github.com/szszss/YetAnotherOptimizer/blob/ab60621f071fbee3e4f1a92bb163c2760b8605bf/AGENTS.md#L85-L103) flags hot-path allocations and patch interactions. Its [Game.ClearCaches postfix](https://github.com/szszss/YetAnotherOptimizer/blob/ab60621f071fbee3e4f1a92bb163c2760b8605bf/Source/YaOpt/Patches/Verse_Game_ClearCaches.cs) illustrates cache reset. The 1.7 mesh result above depends specifically on map disposal.
 
 ## Harmony compatibility check
 
-14 December 2026
+14 December 2026 trial of Andreas Pardeike’s [Harmony](https://github.com/pardeike/Harmony/blob/dbf4b15272b8400feebcf5ec7809817489826bb2/README.md), **Workshop package 3.0.5.0, library 3.0.0.0-rc.11**. Read `Harmony Mod v` at boot and DLL product version. AssemblyVersion 3.0.0.0 hides the release candidate. [Workshop changes](https://steamcommunity.com/sharedfiles/filedetails/changelog/2009463077) and [rc.7 → rc.11](https://github.com/pardeike/Harmony/compare/b18fbc7562836f38acb4fd4563456cde2c130414...dbf4b15272b8400feebcf5ec7809817489826bb2) include shared patch generation. The five original targets used neither reverse patches nor generic function pointers. One prefix and four postfixes. The temperature fix added a sixth hook, a setter postfix.
 
-**Tested with Workshop Harmony 3.0.5.0, library 3.0.0.0-rc.11**, on Windows RimWorld 1.7.5028 rev893. This is a verified combination, not a new minimum version. The package and library have separate versions. Read the boot line starting with `Harmony Mod v` and the DLL product version. AssemblyVersion alone reads 3.0.0.0 and cannot distinguish release candidates.
+[Zombieland’s 1.6 audit](https://github.com/pardeike/Zombieland/blob/7ff9eb7fd50e496a8e3906ed77c9988fcf3cfc24/TEST_PATCH_AUDIT.md#L12-L21) separates source resolution from runtime evidence. Reinspect installed signatures, private accessors and by-reference arguments. Enumerate `Harmony.GetAllPatchedMethods` and `GetPatchInfo` at startup and under load. Expect three methods each for `psycaststudioii.crucible` and `psycaststudioii.crucible.glassrouting`.
 
-The [Workshop changelog](https://steamcommunity.com/sharedfiles/filedetails/changelog/2009463077) lists reverse-patch snapshots and generic function pointers. The [rc.7 to rc.11 comparison](https://github.com/pardeike/Harmony/compare/b18fbc7562836f38acb4fd4563456cde2c130414...dbf4b15272b8400feebcf5ec7809817489826bb2) also touches shared patch generation. The original five gameplay hooks comprise a prefix and four postfixes. The temperature display correction adds one preference setter postfix. None uses a reverse patch. The five target signatures and method bodies inspected in the installed game use no generic function pointers. The pathfinder passes ordinary structures by reference.
-
-To repeat this check after updating Harmony, use a separate test observer. Enumerate Harmony.GetAllPatchedMethods and inspect each owner's prefixes and postfixes with Harmony.GetPatchInfo after startup and again under load. Look for exactly three methods owned by `psycaststudioii.crucible` and three by `psycaststudioii.crucible.glassrouting`. Check the following effects in a running game.
-
-| Target | Native result with the release DLL |
+| Target | Native comparison |
 |---|---|
-| [Prefs.TemperatureMode setter](../Source/Integration.cs) | Changing display units while paused refreshed Temper and its generated psytrainer. See the [temperature check](#temperature-display-check). |
-| [InspectPaneFiller.DrawHealth](../Source/Obsidian/Health.cs) | Selecting a colonist ran the ordinary row. Selecting a Core skipped it. After damage, the custom row showed 181.5 / 200 and its fill matched live integrity at 0.90760. |
-| [FireUtility.ChanceToAttachFireFromEvent](../Source/Thermal.cs) | During two Caldera flame contacts, the protected pawn's probability changed from 0.907 to 0. Outside the contact it remained 0.907. An unprotected pawn's first simultaneous check stayed at 1. These are observed inputs on this map, not balance constants. |
-| [MapGridRequest.For and PathFinderMapData.ParameterizeGridJob](../Source/Blackglass/Routing.cs) | Send a colonist and hostile towards the same 81-cell field. Only the hostile query received a distinct planning key. Its centre cost returned to the underlying soil cost of 2. The friendly route and physical cell cost stayed at 34. A hostile fence-blocked animal also used 2 on its separate grid. |
-| [PathFinderMapData.Dispose](../Source/Blackglass/Routing.cs) | Leave the map with both grids populated. The owner's entry disappeared and both captured grid owners reported their arrays unallocated. |
+| [InspectPaneFiller.DrawHealth](../Source/Obsidian/Health.cs) | Verify `(WidgetRow, Thing)` and injected fields `HealthTex`, `BarBGTex`. Ordinary colonist ran the original. Core skipped it. At the draw call 181.5 / 200 matched fill 0.90760. |
+| [FireUtility.ChanceToAttachFireFromEvent](../Source/Thermal.cs) | Observe probability before and after the postfix. Protected Caldera contacts changed 0.907 → 0, outside stayed 0.907. Simultaneous unprotected first check stayed 1. Scope protection to the current pawn and restore thread-local state in `finally`. |
+| [MapGridRequest.For and PathFinderMapData.ParameterizeGridJob](../Source/Blackglass/Routing.cs) | Across 81 plates only the hostile got a distinct planning key and centre cost 2. Friendly and physical costs stayed 34. Hostile fence-blocked animal also saw 2. [Why offsets fail](Runtime.md#route-planning). |
+| PathFinderMapData.Dispose | Leave with both grids populated. Cache entry disappeared and both arrays became unallocated. |
+| [Prefs.TemperatureMode setter](../Source/Integration.cs) | Refreshed descriptions while paused. See below. |
 
-Check the health bar at its actual draw call. To distinguish immunity from a lucky roll, observe the returned probability immediately before and after the Crucible postfix. Compare the path job's grid with the live cell cost. Repeat without extra probes on the five gameplay targets. The normal-grid repeat retained the matching bar, route costs in the snapshot, damage and cleanup. No runtime compatibility change was needed. These tests do not establish compatibility with third-party pathfinder replacements.
-
-Verified 1.7 `0Harmony.dll` SHA-256 — `14f05294c3d35ea3e45b15e73de5ada2e5ffe61c6a867dcefd07dadcea517981`.
+Repeating without observer patches on the original five targets retained matching bar, normal-grid costs, damage and cleanup. Third-party pathfinder replacements remain unverified.
 
 ## Temperature display check
 
-Temper's heat tolerance is a **difference**. [TemperDescription](../Source/Temper/Temper.cs) reads the live hediff stat offset and uses `ToStringTemperatureOffset`. [Hearth](../Source/Hearth/Hearth.cs) uses `ToStringTemperature` for absolute room and target readings. Its step controls come from vanilla `CompTempControl`. The Core's comfortable range stays in native pawn stats.
+An ability-instance override missed VPE tree and psyset readers. Updating trainer flavour text still left Fahrenheit in the detailed panel after switching to Kelvin. Read the **same trainer twice** across a paused switch. [Integration](../Source/Integration.cs) updates both Def descriptions on startup and preference change. Retain `[PSII_HeatTolerance]` in [translations](../Mod/Defs/Temper.xml).
 
-VPE reads the ability description directly in the tree and psysets and copies it into a psytrainer. An ability instance override misses those readers. Keep `[PSII_HeatTolerance]` in translated [Temper text](../Mod/Defs/Temper.xml). [Integration](../Source/Integration.cs) formats both descriptions on startup and after the temperature preference setter runs. An early test changed the trainer's flavour text but left the detailed panel in Fahrenheit after selecting Kelvin. Read the same trainer twice across a switch to catch this cache.
+[Temper](../Source/Temper/Temper.cs) uses `ToStringTemperatureOffset` on the live stat difference. [Hearth](../Source/Hearth/Hearth.cs) uses `ToStringTemperature` for absolute values and vanilla step controls. Observed in the isolated release trial, including fresh-process reload.
 
-| Observed display | Celsius | Fahrenheit | Kelvin |
+| Display | Celsius | Fahrenheit | Kelvin |
 |---|---|---|---|
-| Temper bonus in the tree and cast command | 60C | 108F | 60K |
-| Tempered health tooltip and stat entry | +60.0C | +108.0F | +60.0K |
-| Hearth target at 21 Celsius | 21C | 70F | 294K |
-| Room at the same paused tick | 12.3C | 54.2F | 285.5K |
+| Tree and command | 60C | 108F | 60K |
+| Health tooltip and stat | +60.0C | +108.0F | +60.0K |
+| Setpoint | 21C | 70F | 294K |
+| Same-tick room reading | 12.3C | 54.2F | 285.5K |
 
-In the isolated 1.7.5028 test, start in Fahrenheit, inspect the unlock tooltip, learn Temper, cast Hearth and Temper and save with both active. Pause and cycle through Kelvin, Celsius and Fahrenheit. Repeat after loading in a fresh process starting in Kelvin. The tree tooltip, learned ability, command and both psytrainer descriptions updated at the same simulation tick. The raw offset stayed at 60 and the setpoint at 21. The adjustment labels matched a vanilla heater. The other control ability, Quench, kept its original description.
+Raw offset and setpoint stayed 60 and 21. Start in Fahrenheit, reload in Kelvin. Compare trainer flavour and detail, step labels against a vanilla heater and Quench as an unchanged control. Core comfort stays in native pawn stats.
