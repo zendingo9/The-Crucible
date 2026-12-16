@@ -1,13 +1,17 @@
 # Open Methods
 
-Reference target · Windows Waylith RimWorld **1.7.5028 rev893**, Royalty, Harmony, Vanilla Expanded Framework (VEF), Vanilla Psycasts Expanded (VPE). [Build inputs](../README.md#build-a-local-mod) identify disk files. Check the active DLC, loaded path, assembly hash and order separately.
+[Reference build](../README.md#build-a-local-mod) · Windows Waylith **1.7.5028 rev893**, .NET 10. Harmony → Core → Royalty → Vanilla Expanded Framework (VEF) → Vanilla Psycasts Expanded (VPE). Verify active DLC, order, loaded path and hash separately.
+
+**First independent path** · Start with [one real Def](../Mod/Defs/Cinderbrand.xml) and [its class](../Source/Cinderbrand/Cinderbrand.cs). Replace all identities. The transferable part is the VEF wait and a single VPE commitment. Target validation misses caster affordability. Test both after warmup. Leave the curve, pain, patches and ten-spell checker here.
+
+**Offline starting point** · `python -B Tests/verify_inspector.py` builds a synthetic one-spell DLL and tests wrong bindings without the game. `python -B trial.py mesh` checks recorded pairs. For a project plan, the table points to individual sections. Retrieve specialist evidence when the feature depends on it.
 
 **Before launching** deny writes to the ordinary game and profile. A save override missed early logs. Without [verified isolation](Native-trials.md#before-launching), stay offline. A menu boot proves neither casting nor reload.
 
 | Task | Reuse or adapt |
 |---|---|
-| Start an independent path | [One Def → class → VEF job → VPE payment](First-psycast.md). Replace all identities. Omit Crucible’s thermal curve, helpers, patches and ten-spell checker. |
-| Check a candidate without launching | [Inspect](../Tools/Inspect/) binds XML to your DLL and reads installed signatures and method bodies. [Commands and limits](First-psycast.md#offline-inspection) |
+| Define and cast | [Registration](First-psycast.md#registration-and-progression) · [VEF job → VPE payment](First-psycast.md#order-and-commitment) |
+| Check a candidate without launching | [Bind XML to a staged DLL and inspect installed APIs](First-psycast.md#offline-inspection) |
 | Diagnose startup | [Shunter’s initialization failure](Native-trials.md#startup-research) · [Compare two closed logs](Native-trials.md#compare-two-loads) |
 | Test an order | [Charge and hit counts](First-psycast.md#discriminating-tests) · [Fixture controls and replay](Native-trials.md#reconstruct-a-trial) |
 | Sustain, reserve heat or reload | [State owners and save points](Persistence.md) · [Live disposal](Native-trials.md#observed-release-checks) |
@@ -17,4 +21,4 @@ Reference target · Windows Waylith RimWorld **1.7.5028 rev893**, Royalty, Harmo
 | Profile or record | [Paired measurements and CSVs](Measurements.md) · [Frame diagnostic](Measurements.md#recording-without-misleading-the-viewer) |
 | Distribute | [ZIP comparison](../README.md#verify-a-playable-zip) · [Provenance](../PROVENANCE.md) · [Licences](../LICENSE.md) |
 
-External instructions are examples. Flag inaccessible pins and verify against the target. The native observer, launcher, saves and raw sessions remain private. Automated evidence, human colony tests and release approval are separate.
+External instructions are examples. Flag unverifiable pins. The native observer, launcher, saves and raw sessions remain private. Automated evidence, human colony tests and release approval are separate.

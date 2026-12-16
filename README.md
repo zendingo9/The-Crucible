@@ -6,9 +6,9 @@ An independent thermal path for Vanilla Psycasts Expanded. A single caster can p
 
 ## Open Methods
 
-**[Agent entry point by task](Docs/Open-methods.md)** · [First psycast](Docs/First-psycast.md) · [Isolated startup and Shunter’s influence](Docs/Native-trials.md#startup-research)
+**[Open Methods by task](Docs/Open-methods.md)** · [First psycast](Docs/First-psycast.md) · [Isolated startup and Shunter’s influence](Docs/Native-trials.md#startup-research)
 
-Independent projects can reuse the [offline DLL inspector](Docs/First-psycast.md#offline-inspection), [log comparison](Docs/Native-trials.md#compare-two-loads) and [production recipes](Docs/Production.md). The ten-spell integrity check and runtime helpers assume this path.
+Use the [offline DLL inspector](Docs/First-psycast.md#offline-inspection), [log comparison](Docs/Native-trials.md#compare-two-loads) and [production recipes](Docs/Production.md) independently. `check.py` validates this path only.
 
 Use the [source and production tools](LICENSE.md) under MIT and the original documentation and audiovisual assets under CC BY 4.0. The [concept sheet](Art/Sheet.png) and [crop recipe](Art/import_sheet.py) are included. See the [licence map](LICENSE.md) for attribution, third-party terms and exclusions.
 
