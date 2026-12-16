@@ -2,14 +2,14 @@
 
 [Progression and cast contract](First-psycast.md) · [Sustained costs and saved state](Persistence.md) · [Release trials](Native-trials.md)
 
-[Adapted sensitivity](../Source/Thermal.cs) uses the final native stat, already including traits, gear and VPE upgrades. The Crucible’s curve is linear through 2, then approaches 3 (3 → 2.5). Do not apply it again to costs or Hearth output.
+[Adapted sensitivity](../Source/Thermal.cs) uses the final native stat, already including traits, gear and VPE upgrades. The Crucible scales selected effects linearly through 2, then approaches 3 (3 → 2.5). This balance curve leaves costs and Hearth output alone.
 
 | Def | Implementation and boundary |
 |---|---|
 | [Cinderbrand](../Mod/Defs/Cinderbrand.xml) | [Cast](../Source/Cinderbrand/Cinderbrand.cs) checks actual penetration before extra pain. [Light](../Source/Cinderbrand/BrandLights.cs) owns no hit. |
-| [Quench](../Mod/Defs/Quench.xml) | [Extraction](../Source/Quench/Quench.cs) snapshots fires before mutation. The visible stream cap cannot cap rescue. Save origins separately. Empty ground is a legal paid cast. |
+| [Quench](../Mod/Defs/Quench.xml) | [Extraction](../Source/Quench/Quench.cs) snapshots fires before mutation. The stream cap limits drawing only. Origins are saved separately. Empty ground is a legal paid cast. |
 | [Hearth](../Mod/Defs/Hearth.xml) | [Anchor](../Source/Hearth/Hearth.cs) owns the thermostat and heat floor. The afterimage owns neither. |
-| [Temper](../Mod/Defs/Temper.xml) | [Hediff](../Source/Temper/Temper.cs) owns duration. [Mantles](../Source/Temper/Mantles.cs) can outlive it visually. [Temperature refresh](Native-trials.md#temperature-display-check) reaches generated trainers. |
+| [Temper](../Mod/Defs/Temper.xml) | [Tempered](../Source/Temper/Temper.cs) owns duration. [Mantles](../Source/Temper/Mantles.cs) deliberately leaves a visual echo after the stat expires. [Temperature refresh](Native-trials.md#temperature-display-check) reaches generated trainers. |
 | [Core](../Mod/Defs/Obsidian.xml) | [Core](../Source/Obsidian/Core.cs) owns integrity, post and committed contact. [Health](../Source/Obsidian/Health.cs) reads the same pool. |
 | [Anneal](../Mod/Defs/Obsidian.xml) | [Targeting and job](../Source/Obsidian/Abilities.cs) pay for sustain. Stoke overrides pursuit while preserving the defensive post. |
 | [Prominence](../Mod/Defs/Prominence.xml) | [Fan and Wave](../Source/Prominence/Prominence.cs) share preview and arrival coordinates. Collect contacts before damage mutates the pawn list. |
@@ -23,7 +23,7 @@ Windows 1.7.5028 rev893, earlier staged builds. These comparisons explain retain
 
 **Target UI.** Opening Anneal’s picker in `CreateCastJob` worked with scripted jobs but caused an invalid range lookup on a real click. VEF [re-enters DoTargeting](https://github.com/Vanilla-Expanded/VanillaExpandedFramework/blob/d43d0951b7cd3ea4d9ed5264aa6a6ac67a2da0c8/Source/VEF/Abilities/Misc/Ability.cs#L318-L342) after `OrderForceTarget`. The current picker runs before targeting, delegates re-entry when `currentTargetingIndex >= 0`, and commits the tentative mode in `PreCast`. Exercise the gizmo and click through a mode change.
 
-**Paused brush.** RimWorld caches DrawStyle workers across maps and can reuse a closed loop’s cell buffer without calling the worker. Store stroke state on the designator. While paused, close an eight-cell loop, undo, click its origin. Expect one cell. In the prototype, adding a wall during warmup invalidated the entire submission without payment. Never silently trim a dragged rectangle.
+**Paused brush.** RimWorld caches DrawStyle workers across maps and can reuse a closed loop’s cell buffer without calling the worker. Blackglass therefore stores stroke state on the designator. While paused, close an eight-cell loop, undo, click its origin. Expect one cell. In the prototype, adding a wall during warmup invalidated the entire submission without payment. Rejecting the whole selection preserves the footprint the player approved.
 
 **Construct identity.** Reading `CurrentEffectiveVerb` during `Job.MakeDriver` exposed an empty melee list even while unlinked. With the native plate tool the same probe resolved `Verb_MeleeAttackDamage`. The reporting third-party mod list was never tested. `PreApplyDamage` can consume shell integrity while vanilla reports zero injury. Inspect integrity directly.
 
@@ -38,6 +38,6 @@ Windows 1.7.5028 rev893, earlier staged builds. These comparisons explain retain
 [Pathfinding Avoidance’s 1.6 patch](https://github.com/llunak/rimworld-pathfindingavoidance/blob/13087243e4e580cf17ca1f50bdaf434bec02a01a/Source/PathFinder.cs#L96-L121) distinguishes grid and path requests. Recheck both on 1.7. [Routing](../Source/Blackglass/Routing.cs) depends on these installed behaviours.
 
 - `Pawn_PathFollower.CostToMoveIntoCell` uses `PathGrid.CalculatedCostAt`. A plate sets a minimum. Cost 34 over soil 2 adds 32 ticks. A hostile crossed in 48–49 ticks per cell versus 16–17 on soil in constrained lanes.
-- `PathGridJob.CostForCell` reads a planning snapshot. Customizer offsets are unsigned and additive. Key only eligible hostile requests separately. Restore the underlying maximum on exact plate-cost ties, preserving obstacles, fire and weather. Leave real customizers, prisoners, retreat and VEF phasing alone.
+- `PathGridJob.CostForCell` reads a planning snapshot. Customizer offsets are unsigned and additive. Blackglass gives only eligible hostile requests a separate key. It restores the underlying maximum on exact plate-cost ties to preserve obstacles, fire and weather. It excludes real customizers, prisoners, retreat and VEF phasing.
 - A lone hostile failed where an assault passed. Without Anomaly a null duty equalled the unavailable Chimera flee Def. Require a present duty before comparing. Test both lone and grouped movement.
-- Normal and fence snapshots have asynchronous readers. Copy each at most once per tick. Verify job completion before reuse and [dispose both](Native-trials.md#harmony-compatibility-check). Existing paths need not replan.
+- Normal and fence snapshots have asynchronous readers. Routing copies each at most once per tick. Verify job completion before reuse and [dispose both](Native-trials.md#harmony-compatibility-check). Existing paths need not replan.

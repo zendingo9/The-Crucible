@@ -6,9 +6,9 @@ An independent thermal path for Vanilla Psycasts Expanded. A single caster can p
 
 ## Open Methods
 
-**[Start an independent project](Docs/Open-methods.md)** · [By task](Docs/Open-methods.md#by-task) · [First psycast](Docs/First-psycast.md) · [Isolated startup and Shunter’s influence](Docs/Native-trials.md#startup-research)
+**[Open Methods for independent projects](Docs/Open-methods.md)** · [By task](Docs/Open-methods.md#by-task) · [First psycast](Docs/First-psycast.md) · [Isolated startup and Shunter’s influence](Docs/Native-trials.md#startup-research)
 
-Use the [offline DLL inspector](Docs/First-psycast.md#offline-inspection), [log comparison](Docs/Native-trials.md#compare-two-loads) and [production recipes](Docs/Production.md) independently. `check.py` validates this path only.
+Compare [Royalty and VPE casting](Docs/First-psycast.md#two-casting-systems) or use the [offline DLL inspector](Docs/First-psycast.md#offline-inspection), [log comparison](Docs/Native-trials.md#compare-two-loads) and [production recipes](Docs/Production.md) separately. The build below and `check.py` target The Crucible.
 
 Use the [source and production tools](LICENSE.md) under MIT and the original documentation and audiovisual assets under CC BY 4.0. The [concept sheet](Art/Sheet.png) and [crop recipe](Art/import_sheet.py) are included. See the [licence map](LICENSE.md) for attribution, third-party terms and exclusions.
 
@@ -41,7 +41,7 @@ The release command omits the enclosing Git commit from the assembly version so 
 
 `python trial.py package Mod Crucible.zip Crucible.dll` compares an existing **files-only** ZIP (one enclosing folder) to the reviewed mod directory, including every relative name and file digest. If shipping a cleared preview, compare against the exact stage containing it. An earlier archive had identical paths and a different DLL.
 
-Adapt the name and DLL for another single-assembly mod. [Allowed files](trial.py) cover About, Defs, Shaders, Sounds, Textures and that DLL. Exclude Workshop IDs, dependencies, saves, private artefacts and build tools. No extraction or upload. Review rights and file contents separately.
+The [checker’s file policy](trial.py) accepts About, Defs, Shaders, Sounds, Textures and one named DLL. A different layout can be valid for RimWorld. Exclude Workshop IDs, dependencies, saves, private artefacts and build tools. No extraction or upload. Review rights and file contents separately.
 
 [Contributor constraints](AGENTS.md) · [Runtime map](Docs/Runtime.md) · [Tree artwork](Art/Tree.svg) · [Sound inventory](Audio/Inventory.csv) · [Evidence](Docs/Measurements.md) · [Sources and permissions](PROVENANCE.md)
 
