@@ -17,7 +17,7 @@ internal static class BrandDefs
 
 public sealed class Cinderbrand : VEF.Abilities.Ability
 {
-    public override float GetPowerForPawn()=>def.power*Thermal.Scale(pawn);
+    public override float GetPowerForPawn()=>def.power*Thermal.DamageScale(pawn);
     public override string GetPowerForPawnDescription()=>
         $"Burn damage    {GetPowerForPawn():0.#} before armor";
 

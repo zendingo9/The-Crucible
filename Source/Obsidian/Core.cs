@@ -89,7 +89,7 @@ public sealed class Core:Pawn
     }
     public void ChangeChannel(bool stoke){
         if(!Connected)return;
-        channelScale=Thermal.Scale(Owner);
+        channelScale=stoke ? Thermal.DamageScale(Owner) : Thermal.Scale(Owner);
         Hot=stoke;Strength=0;
         SyncCondition(stoke?AnnealStates.PSII_Stoke:AnnealStates.PSII_Reforge);
         Switch=Now;

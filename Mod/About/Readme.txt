@@ -11,6 +11,12 @@ with Cinderbrand. Either Anneal or Crimson Lance opens the way to Blackglass.
 Hearth reserves heat while active. Select an anchor to adjust or dismiss it.
 Select a summoned Core to inspect its shell or change its orders.
 
+In Mod Settings, open The Crucible to change how psychic sensitivity affects
+Cinderbrand, Prominence, Stoke, Crimson Lance and Caldera. Choose Original,
+Linear, Fixed or Custom. The example slider only changes the preview.
+Restore defaults returns to the original curve. The rule applies across
+colonies to all casters, including enemies. Close the window to save.
+
 Keep a backup before changing a colony's mod list. This path stores custom
 things, jobs and health conditions. Removal from an ongoing save is untested.
 

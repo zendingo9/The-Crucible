@@ -78,7 +78,7 @@ public sealed class Prominence : VEF.Abilities.Ability
         base.Cast(targets);
         var wave = (Wave)ThingMaker.MakeThing(Defs.PSII_Arc);
         wave.owner = pawn;
-        wave.scale=Thermal.Scale(pawn);
+        wave.scale=Thermal.DamageScale(pawn);
         wave.end = targets[0].Cell;
         GenSpawn.Spawn(wave,pawn.Position,pawn.Map);
     }

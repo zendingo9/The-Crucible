@@ -9,6 +9,14 @@ internal static class Thermal
     // The final stat already includes VPE upgrades, traits and apparel.
     // VPE remains responsible for its focus, heat and eligibility rules.
     internal static float Scale(Pawn pawn)=>Scale(pawn?.psychicEntropy?.PsychicSensitivity ?? 1f);
+    // Only offensive casts use the player's damage rule. In particular,
+    // uncapped damage must never become an uncapped area or duration.
+    internal static float DamageScale(Pawn pawn)
+    {
+        float sensitivity = pawn?.psychicEntropy?.PsychicSensitivity ?? 1f;
+        return CrucibleMod.Settings?.Multiplier(sensitivity) ?? Scale(sensitivity);
+    }
+
     internal static float Scale(float sensitivity)
     {
         if (!(sensitivity>0f)) return 0f;

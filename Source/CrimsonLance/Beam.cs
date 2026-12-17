@@ -70,7 +70,7 @@ public sealed class Beam : Thing
     {
         var fresh = (Beam)ThingMaker.MakeThing(Defs.PSII_Lance_ChannelSite);
         fresh.source = caster;
-        fresh.scale=Thermal.Scale(caster);
+        fresh.scale=Thermal.DamageScale(caster);
         fresh.target = other;
         fresh.UpdateEnds();
         GenSpawn.Spawn(fresh, ((caster.DrawPos + other.DrawPos)*0.5f).ToIntVec3(),caster.Map);

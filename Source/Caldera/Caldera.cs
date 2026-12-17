@@ -31,7 +31,7 @@ public sealed class OpenCaldera : VEF.Abilities.Ability
         vent.caller = pawn;
         // The final stat already includes VPE upgrades. Keep the committed
         // strength across load, equipment changes and loss of the caster.
-        vent.intensity=Thermal.Scale(pawn);
+        vent.intensity=Thermal.DamageScale(pawn);
         GenSpawn.Spawn(vent, targets[0].Cell, pawn.Map);
     }
 }

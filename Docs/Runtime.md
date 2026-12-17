@@ -2,7 +2,7 @@
 
 [Progression and cast contract](First-psycast.md) · [Sustained costs and saved state](Persistence.md) · [Release trials](Native-trials.md)
 
-[Adapted sensitivity](../Source/Thermal.cs) uses the final native stat, already including traits, gear and VPE upgrades. The Crucible scales selected effects linearly through 2, then approaches 3 (3 → 2.5). This balance curve leaves costs and Hearth output alone.
+[Adapted sensitivity](../Source/Thermal.cs) uses the final native stat, already including traits, gear and VPE upgrades. The default curve scales linearly through 200% sensitivity, then approaches 3×. [Damage settings](../Source/DamageSettings.cs) affect `Thermal.DamageScale` only. Use `Thermal.Scale` for area, duration, integrity and repairs. This balance curve leaves costs and Hearth output alone.
 
 | Def | Implementation and boundary |
 |---|---|

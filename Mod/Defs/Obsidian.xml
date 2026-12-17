@@ -163,7 +163,7 @@
   <VEF.Abilities.AbilityDef>
     <defName>PSII_Anneal</defName>
     <label>anneal</label>
-    <description>Choose a mode, then target your Core within 18 cells. Reforge repairs 6 integrity per second and builds protection over 4 seconds for 3 heat per second. Stoke automatically pursues enemies and delivers powerful melee strikes for 3.6 heat per second. Ending Stoke restores Guard or Hold. Repair and strike strength scale with sensitivity. Select the Core to switch modes. Movement, broken sight or the neural heat limit break the link.</description>
+    <description>Choose a mode, then target your Core within 18 cells. Reforge repairs 6 integrity per second and builds protection over 4 seconds for 3 heat per second. Stoke automatically pursues enemies and delivers powerful melee strikes for 3.6 heat per second. Ending Stoke restores Guard or Hold. Sensitivity improves repairs. Stoke follows the damage setting in The Crucible. Select the Core to switch modes. Movement, broken sight or the neural heat limit break the link.</description>
     <iconPath>Crucible/Anneal</iconPath>
     <abilityClass>Crucible.Obsidian.Anneal</abilityClass>
     <gizmoClass>VanillaPsycastsExpanded.Command_Ability_Psycast</gizmoClass>
